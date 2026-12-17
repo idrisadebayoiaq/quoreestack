@@ -8,13 +8,18 @@ import {
   ServiceCard,
 } from "@/components/cards/ContentCards";
 import { MarkdownBody } from "@/components/content/MarkdownBody";
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import {
   DetailHero,
   DetailSection,
-  MediaGallery,
   MetricGrid,
   TagList,
 } from "@/components/details/DetailLayout";
+import { ProjectGallery } from "@/components/projects/ProjectGallery";
+import { originLabels, projectOrigin, sortByProof } from "@/lib/projects";
+import { isOptimizableImage } from "@/lib/utils";
 import { ExplodedView } from "@/components/projects/ExplodedView";
 import { NeonButton } from "@/components/ui/NeonButton";
 import { createClient } from "@/lib/supabase/server";
@@ -111,6 +116,7 @@ export default async function ProjectDetailPage({ params }: Props) {
     { data: categories },
     { data: services },
     { data: relatedProjects },
+    { data: allProjects },
     { data: testimonialRows },
   ] = await Promise.all([
     categoryIds.length
@@ -131,11 +137,23 @@ export default async function ProjectDetailPage({ params }: Props) {
       : Promise.resolve({ data: [] }),
     relatedQuery,
     supabase
+      .from("projects")
+      .select("id, slug, title, short_description, thumbnail_url, client_type, year")
+      .eq("status", "published")
+      .order("sort_order", { ascending: true }),
+    supabase
       .from("testimonials")
       .select("*")
       .eq("status", "published")
       .order("featured", { ascending: false }),
   ]);
+
+  const orderedProjects = sortByProof(allProjects ?? []);
+  const currentIndex = orderedProjects.findIndex((item) => item.id === project.id);
+  const nextProject =
+    orderedProjects.length > 1 && currentIndex >= 0
+      ? orderedProjects[(currentIndex + 1) % orderedProjects.length]
+      : null;
 
   const relatedTestimonial =
     testimonialRows?.find((item) => {
@@ -234,7 +252,7 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {project.gallery_urls?.length ? (
         <DetailSection eyebrow="Gallery" title="Inside the product">
-          <MediaGallery images={project.gallery_urls} title={project.title} />
+          <ProjectGallery images={project.gallery_urls} title={project.title} />
         </DetailSection>
       ) : null}
 
@@ -273,6 +291,52 @@ export default async function ProjectDetailPage({ params }: Props) {
             ))}
           </div>
         </DetailSection>
+      ) : null}
+
+      {nextProject ? (
+        <section aria-label="Next project" className="mx-auto max-w-6xl px-4 pb-16 md:px-6">
+          <Link
+            href={`/projects/${nextProject.slug}`}
+            data-cursor="hover"
+            className="group grid overflow-hidden border border-[var(--border-glow)] bg-[var(--bg-glass)] transition hover:border-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] md:grid-cols-2"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-72">
+              {nextProject.thumbnail_url ? (
+                <Image
+                  src={nextProject.thumbnail_url}
+                  alt=""
+                  fill
+                  loading="lazy"
+                  unoptimized={!isOptimizableImage(nextProject.thumbnail_url)}
+                  sizes="(min-width: 768px) 50vw, 100vw"
+                  className="object-cover object-top transition duration-700 ease-out group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transform-none"
+                />
+              ) : null}
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[var(--scrim)] via-transparent to-transparent" />
+            </div>
+            <div className="flex flex-col justify-center p-8 md:p-12">
+              <p className="font-mono-label text-xs uppercase tracking-[0.35em] text-[var(--neon-cyan)]">
+                Next project
+              </p>
+              <p className="font-mono-label mt-4 text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                {originLabels[projectOrigin(nextProject)]}
+                {nextProject.year ? ` · ${nextProject.year}` : ""}
+              </p>
+              <h2 className="font-display mt-2 text-3xl text-[var(--text-strong)] transition group-hover:text-[var(--neon-cyan)] md:text-4xl">
+                {nextProject.title}
+              </h2>
+              {nextProject.short_description ? (
+                <p className="mt-4 line-clamp-3 leading-7 text-[var(--text-muted)]">
+                  {nextProject.short_description}
+                </p>
+              ) : null}
+              <span className="font-display mt-6 inline-flex items-center gap-2 text-[17px] font-semibold uppercase tracking-[0.08em] text-[var(--neon-cyan)]">
+                View case study
+                <ArrowRight aria-hidden className="size-4 transition group-hover:translate-x-1 group-focus-visible:translate-x-1 motion-reduce:transform-none" />
+              </span>
+            </div>
+          </Link>
+        </section>
       ) : null}
 
       <section className="mx-auto flex max-w-6xl flex-wrap gap-4 px-4 pb-24 md:px-6">

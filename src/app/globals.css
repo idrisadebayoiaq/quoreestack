@@ -205,7 +205,9 @@ body {
 }
 
 .hover-bar:hover::after,
-.group:hover > .hover-bar::after {
+.hover-bar:focus-visible::after,
+.group:hover > .hover-bar::after,
+.group:focus-within > .hover-bar::after {
   width: 100%;
 }
 
@@ -390,7 +392,9 @@ body {
   animation: reviews-marquee 48s linear infinite;
 }
 
-.animate-reviews-marquee:hover {
+.animate-reviews-marquee:hover,
+.animate-reviews-marquee:focus-within,
+.animate-marquee:hover {
   animation-play-state: paused;
 }
 

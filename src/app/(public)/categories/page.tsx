@@ -27,8 +27,7 @@ export default async function CategoriesPage() {
     <main>
       <Reveal>
         <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
-          <SectionHeading
-            index={1}
+          <SectionHeading as="h1" index={1}
             eyebrow="Taxonomy"
             title="Explore by Category"
           />

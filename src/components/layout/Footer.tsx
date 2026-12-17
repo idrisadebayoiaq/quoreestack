@@ -90,7 +90,7 @@ export async function Footer() {
             </p>
             <a
               href={`mailto:${channels.email}`}
-              className="mt-5 inline-block text-[var(--text-strong)] underline decoration-[var(--line-strong)] underline-offset-4 transition hover:decoration-[var(--neon-cyan)]"
+              className="mt-3 inline-flex min-h-11 items-center text-[var(--text-strong)] underline decoration-[var(--line-strong)] underline-offset-4 transition hover:decoration-[var(--neon-cyan)]"
             >
               {channels.email}
             </a>
@@ -101,7 +101,7 @@ export async function Footer() {
 
           <div>
             <FooterTitle>Elsewhere</FooterTitle>
-            <ul className="space-y-3">
+            <ul>
               {channels.whatsapp ? (
                 <li>
                   <FooterExternal href={channels.whatsapp}>WhatsApp</FooterExternal>
@@ -122,10 +122,10 @@ export async function Footer() {
           </p>
           <p>{stack.join(" · ")}</p>
           <div className="flex gap-5">
-            <Link href="/privacy" className="transition hover:text-[var(--neon-cyan)]">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center transition hover:text-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)]">
               Privacy
             </Link>
-            <Link href="/terms" className="transition hover:text-[var(--neon-cyan)]">
+            <Link href="/terms" className="inline-flex min-h-11 items-center transition hover:text-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)]">
               Terms
             </Link>
           </div>
@@ -154,12 +154,12 @@ function FooterColumn({
   return (
     <div>
       <FooterTitle>{title}</FooterTitle>
-      <ul className="space-y-3">
+      <ul>
         {links.map((link) => (
           <li key={link.href}>
             <Link
               href={link.href}
-              className="inline-block text-[var(--text-body)] transition hover:translate-x-1 hover:text-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] motion-reduce:transform-none"
+              className="inline-flex min-h-11 items-center text-[var(--text-body)] transition hover:translate-x-1 hover:text-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] motion-reduce:transform-none"
             >
               {link.label}
             </Link>
@@ -176,10 +176,11 @@ function FooterExternal({ href, children }: { href: string; children: React.Reac
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="inline-flex items-center gap-1.5 text-[var(--text-body)] transition hover:text-[var(--text-strong)]"
+      className="inline-flex min-h-11 items-center gap-1.5 text-[var(--text-body)] transition hover:translate-x-1 hover:text-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] motion-reduce:transform-none"
     >
       {children}
-      <ArrowUpRight className="size-3.5 opacity-60" />
+      <span className="sr-only">(opens in new tab)</span>
+      <ArrowUpRight aria-hidden className="size-3.5 opacity-60" />
     </a>
   );
 }

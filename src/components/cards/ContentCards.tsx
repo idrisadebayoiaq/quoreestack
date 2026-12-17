@@ -111,7 +111,7 @@ export function ServiceCard({ service }: { service: Service }) {
             alt=""
             fill
             sizes="(min-width: 768px) 30vw, 100vw"
-            className="scale-[1.03] object-cover transition duration-700 ease-out group-hover:scale-[1.08] motion-reduce:scale-100"
+            className="scale-[1.03] object-cover transition duration-700 ease-out group-hover:scale-[1.08] group-focus-visible:scale-[1.08] motion-reduce:transform-none"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--scrim)] via-transparent to-transparent" />
         </div>
@@ -148,7 +148,7 @@ export function CategoryCard({ category }: { category: Category }) {
             alt=""
             fill
             sizes="(min-width: 768px) 30vw, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition duration-500 group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transform-none"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--scrim)] via-transparent to-transparent" />
         </div>
@@ -183,7 +183,7 @@ export function BlogCard({ blog }: { blog: Blog }) {
             alt=""
             fill
             sizes="(min-width: 768px) 30vw, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="object-cover transition duration-500 group-hover:scale-105 group-focus-visible:scale-105 motion-reduce:transform-none"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--scrim)] via-transparent to-transparent" />
         </div>

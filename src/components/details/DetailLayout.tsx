@@ -271,7 +271,7 @@ export function InlineLink({
   return (
     <Link
       href={href}
-      className="font-mono-label text-xs uppercase tracking-wider text-[var(--neon-cyan)] transition hover:text-[var(--text-strong)]"
+      className="font-mono-label inline-flex min-h-11 items-center text-xs uppercase tracking-wider text-[var(--neon-cyan)] transition hover:text-[var(--text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)]"
     >
       {children} →
     </Link>

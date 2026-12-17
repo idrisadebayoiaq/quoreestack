@@ -28,6 +28,14 @@ export function Header({
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState<string | null>(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     setOpen(false);
@@ -60,8 +68,8 @@ export function Header({
         </span>
       </div>
     </div>
-    <header className="sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg-primary)]/85 backdrop-blur-xl">
-      <div className="mx-auto flex h-[4.5rem] max-w-6xl items-center justify-between gap-4 px-4 md:px-6">
+    <header className={cn("sticky top-0 z-50 border-b border-[var(--line)] bg-[var(--bg-primary)]/85 backdrop-blur-xl transition-shadow duration-300", scrolled && "shadow-[0_16px_40px_-24px_rgba(0,0,0,0.8)]")}>
+      <div className={cn("mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 transition-[height] duration-300 ease-out motion-reduce:transition-none md:px-6", scrolled ? "h-14" : "h-[4.5rem]")}>
         <Link href="/" className="shrink-0" aria-label={`${siteConfig.name} home`}>
           <Wordmark spin className="text-[1.7rem]" />
         </Link>
@@ -96,7 +104,7 @@ export function Header({
               <div key={item.label} className="group relative">
                 <Link href={item.href} aria-current={active ? "page" : undefined} className={linkClass}>
                   {item.label}
-                  <ChevronDown className="size-3.5 opacity-60 transition group-hover:rotate-180 group-focus-within:rotate-180" />
+                  <ChevronDown aria-hidden className="size-3.5 opacity-60 transition group-hover:rotate-180 group-focus-within:rotate-180 motion-reduce:transform-none" />
                 </Link>
                 <div className="invisible absolute left-0 top-full z-50 min-w-[14rem] translate-y-1 pt-2 opacity-0 transition group-focus-within:visible group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:visible group-hover:translate-y-0 group-hover:opacity-100">
                   <div className="rounded-2xl border border-[var(--line)] bg-[var(--bg-secondary)] p-2 shadow-[var(--glow-md)]">
@@ -104,7 +112,7 @@ export function Header({
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="block rounded-xl px-3 py-2.5 transition hover:bg-[var(--bg-primary)]"
+                        className="block rounded-xl px-3 py-2.5 transition hover:bg-[var(--bg-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)]"
                       >
                         <span className="block text-[15px] font-semibold text-[var(--text-strong)]">
                           {child.label}
@@ -119,7 +127,7 @@ export function Header({
                     {hasMore ? (
                       <Link
                         href={item.href}
-                        className="mt-1 block border-t border-[var(--line)] px-3 pb-1.5 pt-3 text-sm font-semibold text-[var(--neon-cyan)]"
+                        className="mt-1 flex min-h-11 items-center border-t border-[var(--line)] px-3 pb-1.5 pt-3 text-sm font-semibold text-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)]"
                       >
                         See all
                       </Link>
@@ -144,7 +152,7 @@ export function Header({
 
         <button
           type="button"
-          className="grid size-11 place-items-center border border-[var(--line)] text-[var(--text-strong)] transition hover:border-[var(--neon-cyan)] lg:hidden"
+          className="grid size-11 place-items-center border border-[var(--line)] text-[var(--text-strong)] transition hover:border-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] active:scale-95 motion-reduce:transform-none lg:hidden"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -168,7 +176,8 @@ export function Header({
                 <Link
                   key={item.label}
                   href={item.href}
-                  className="font-display border-b border-[var(--line)] py-3.5 text-xl !font-semibold tracking-[0.08em] text-[var(--text-strong)]"
+                  aria-current={isActive(item.href) ? "page" : undefined}
+                  className="font-display flex min-h-11 items-center border-b border-[var(--line)] py-3.5 text-xl !font-semibold tracking-[0.08em] text-[var(--text-strong)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--neon-cyan)]"
                 >
                   {item.label}
                 </Link>
@@ -181,17 +190,17 @@ export function Header({
                 <button
                   type="button"
                   aria-expanded={expanded}
-                  className="font-display flex w-full items-center justify-between py-3.5 text-xl !font-semibold tracking-[0.08em] text-[var(--text-strong)]"
+                  className="font-display flex min-h-11 w-full items-center justify-between py-3.5 text-xl !font-semibold tracking-[0.08em] text-[var(--text-strong)]"
                   onClick={() => setMobileOpen(expanded ? null : item.label)}
                 >
                   {item.label}
-                  <ChevronDown className={cn("size-4 transition", expanded && "rotate-180")} />
+                  <ChevronDown aria-hidden className={cn("size-4 transition motion-reduce:transform-none", expanded && "rotate-180")} />
                 </button>
                 {expanded ? (
                   <div className="space-y-1 pb-3 pl-1">
                     <Link
                       href={item.href}
-                      className="block py-2 text-[15px] font-semibold text-[var(--neon-cyan)]"
+                      className="flex min-h-11 items-center py-2 text-[15px] font-semibold text-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)]"
                     >
                       All {item.label.toLowerCase()}
                     </Link>
@@ -199,7 +208,7 @@ export function Header({
                       <Link
                         key={child.href}
                         href={child.href}
-                        className="block py-2 text-[15px] text-[var(--text-body)]"
+                        className="flex min-h-11 items-center py-2 text-[15px] text-[var(--text-body)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)]"
                       >
                         {child.label}
                       </Link>

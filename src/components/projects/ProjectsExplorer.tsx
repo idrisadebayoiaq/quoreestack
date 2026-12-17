@@ -57,9 +57,11 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
         })}
       </div>
 
-      <p className="sr-only" aria-live="polite">Showing {visible.length} projects</p>
+      <p className="font-mono-label mb-6 text-[11px] uppercase tracking-wider text-[var(--text-muted)]" aria-live="polite">
+        Showing {visible.length} of {ordered.length} projects
+      </p>
       {visible.length ? (
-        <motion.div layout={!reduced} className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout={!reduced} className="grid grid-flow-dense gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout" initial={false}>
             {visible.map((project, index) => (
               <motion.div
@@ -69,7 +71,7 @@ export function ProjectsExplorer({ projects }: { projects: Project[] }) {
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={reduced ? { opacity: 0 } : { opacity: 0, y: -16, scale: 0.97 }}
                 transition={{ duration: 0.45, delay: reduced ? 0 : Math.min(index, 8) * 0.035, ease: motionTokens.ease }}
-                className="h-full"
+                className={index === 0 && visible.length > 2 ? "h-full md:col-span-2" : "h-full"}
               >
                 <ProjectCard project={project} />
               </motion.div>

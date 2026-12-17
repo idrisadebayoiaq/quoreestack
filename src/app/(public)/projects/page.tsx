@@ -53,7 +53,7 @@ export default async function ProjectsPage() {
     <main>
       <Reveal>
         <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
-          <SectionHeading index={1} eyebrow="Portfolio" title="Selected Work" />
+          <SectionHeading as="h1" index={1} eyebrow="Portfolio" title="Selected Work" />
           <p className="max-w-2xl text-lg text-[var(--text-muted)]">
             Web platforms and product builds from idea to deployment — each project is
             a case study of real full stack delivery.
@@ -71,7 +71,7 @@ export default async function ProjectsPage() {
                   key={category.id}
                   href={`/categories/${category.slug}`}
                   data-cursor="hover"
-                  className="font-mono-label rounded-sm border border-[var(--border-glow)] px-4 py-2 text-xs uppercase tracking-wider text-[var(--text-muted)] transition hover:border-[var(--neon-cyan)] hover:text-[var(--neon-cyan)]"
+                  className="font-mono-label inline-flex min-h-11 items-center rounded-sm border border-[var(--border-glow)] px-4 py-2 text-xs uppercase tracking-wider text-[var(--text-muted)] transition hover:-translate-y-0.5 hover:border-[var(--neon-cyan)] hover:text-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] motion-reduce:transform-none"
                 >
                   {category.name}
                 </a>
@@ -120,7 +120,7 @@ export default async function ProjectsPage() {
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
             {processSteps.map((item, index) => (
               <Reveal key={item.step} delay={index * 0.05}>
-                <div className="hud-corners rounded-sm border border-[var(--border-glow)] bg-[var(--bg-glass)] p-5 backdrop-blur-md transition hover:-translate-y-1">
+                <div className="hud-corners h-full rounded-sm border border-[var(--border-glow)] bg-[var(--bg-glass)] p-5 transition hover:-translate-y-1 hover:border-[var(--line-strong)] motion-reduce:transform-none">
                   <p className="font-mono-label text-xs text-[var(--neon-cyan)]">
                     {item.step}
                   </p>

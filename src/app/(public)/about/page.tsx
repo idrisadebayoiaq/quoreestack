@@ -95,8 +95,7 @@ export default async function AboutPage() {
     <main>
       <Reveal variant="fade-up">
         <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
-          <SectionHeading
-            index={1}
+          <SectionHeading as="h1" index={1}
             eyebrow="Profile"
             title="About Quoreeb"
           />

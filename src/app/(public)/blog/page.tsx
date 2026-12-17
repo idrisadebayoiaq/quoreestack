@@ -22,7 +22,7 @@ export default async function BlogPage() {
     <main>
       <Reveal>
         <section className="mx-auto max-w-6xl px-4 py-20 md:px-6">
-          <SectionHeading index={1} eyebrow="Journal" title="Blog" />
+          <SectionHeading as="h1" index={1} eyebrow="Journal" title="Blog" />
           <p className="max-w-2xl text-lg text-[var(--text-muted)]">
             Notes on full-stack delivery, Android distribution, APIs, and shipping
             products that stay maintainable.

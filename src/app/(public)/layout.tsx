@@ -13,8 +13,16 @@ export default async function PublicLayout({
 
   return (
     <div className="theme-atelier relative flex min-h-screen flex-col">
+      <a
+        href="#main-content"
+        className="sr-only z-[60] bg-[var(--neon-cyan)] px-4 py-3 font-semibold text-[var(--on-accent)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+      >
+        Skip to content
+      </a>
       <SiteHeader />
-      <div className="relative flex flex-1 flex-col">{children}</div>
+      <div id="main-content" tabIndex={-1} className="relative flex flex-1 flex-col outline-none">
+        {children}
+      </div>
       <Footer />
       <PremiumEffects />
       <WhatsAppButton href={whatsapp} />
