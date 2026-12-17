@@ -4,26 +4,21 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "@/hooks/use-motion";
-import type { RevealVariant } from "@/lib/motion";
+import { motionTokens, type RevealVariant } from "@/lib/motion";
 
 export type { RevealVariant };
 
-const calm = {
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-};
-
-/** Variant names are kept for call-site compatibility; motion is deliberately uniform. */
-const variants: Record<
-  RevealVariant,
-  { initial: Record<string, string | number>; animate: Record<string, string | number> }
-> = {
-  "fade-up": calm,
-  "fade-down": calm,
-  "fade-left": calm,
-  "fade-right": calm,
-  scale: calm,
-  blur: calm,
+type MotionState = Record<string, string | number>;
+const variants: Record<RevealVariant, { initial: MotionState; animate: MotionState }> = {
+  "fade-up": { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 } },
+  "fade-down": { initial: { opacity: 0, y: -24 }, animate: { opacity: 1, y: 0 } },
+  "fade-left": { initial: { opacity: 0, x: -32 }, animate: { opacity: 1, x: 0 } },
+  "fade-right": { initial: { opacity: 0, x: 32 }, animate: { opacity: 1, x: 0 } },
+  scale: { initial: { opacity: 0, scale: 0.96 }, animate: { opacity: 1, scale: 1 } },
+  blur: { initial: { opacity: 0, y: 16, filter: "blur(6px)" }, animate: { opacity: 1, y: 0, filter: "blur(0px)" } },
+  text: { initial: { opacity: 0, y: motionTokens.distance.text }, animate: { opacity: 1, y: 0 } },
+  card: { initial: { opacity: 0, y: motionTokens.distance.card, scale: 0.98 }, animate: { opacity: 1, y: 0, scale: 1 } },
+  project: { initial: { opacity: 0, y: 40, scale: 0.985, clipPath: "inset(6% 3% 6% 3% round 8px)" }, animate: { opacity: 1, y: 0, scale: 1, clipPath: "inset(0% 0% 0% 0% round 8px)" } },
 };
 
 export function Reveal({
@@ -52,7 +47,7 @@ export function Reveal({
       className={cn(className)}
       initial={motionVariant.initial}
       animate={inView ? motionVariant.animate : {}}
-      transition={{ duration: 0.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: variant === "project" ? 0.75 : motionTokens.duration.reveal, delay, ease: motionTokens.ease }}
     >
       {children}
     </motion.div>

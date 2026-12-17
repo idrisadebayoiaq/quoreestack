@@ -15,6 +15,7 @@ import {
   MetricGrid,
   TagList,
 } from "@/components/details/DetailLayout";
+import { ExplodedView } from "@/components/projects/ExplodedView";
 import { NeonButton } from "@/components/ui/NeonButton";
 import { createClient } from "@/lib/supabase/server";
 import { createStaticClient } from "@/lib/supabase/static";
@@ -178,6 +179,19 @@ export default async function ProjectDetailPage({ params }: Props) {
           </>
         }
       />
+
+      <DetailSection eyebrow="Exploded view" title="How the pieces fit together">
+        <ExplodedView
+          title={project.title}
+          imageUrl={project.thumbnail_url}
+          galleryUrls={project.gallery_urls}
+          summary={project.short_description}
+          features={(services ?? []).map((service) => service.name)}
+          techStack={project.tech_stack}
+          results={results}
+          facts={facts}
+        />
+      </DetailSection>
 
       <DetailSection eyebrow="The project" title="What was built">
         <div className="grid gap-10 lg:grid-cols-[1fr_18rem]">

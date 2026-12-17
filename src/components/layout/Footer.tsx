@@ -6,6 +6,7 @@ import { siteConfig } from "@/lib/utils";
 import { getContactChannels, getSiteSetting } from "@/lib/data/content";
 import type { AvailabilitySetting } from "@/lib/packages";
 import { NeonButton } from "@/components/ui/NeonButton";
+import { Reveal } from "@/components/animations/Reveal";
 
 const workLinks = [
   { href: "/projects", label: "Work" },
@@ -47,7 +48,7 @@ export async function Footer() {
   return (
     <footer className="mt-auto">
       <div className="mx-auto max-w-6xl px-4 pb-20 md:px-6">
-        <div className="relative grid gap-10 overflow-hidden border border-[var(--line)] bg-[radial-gradient(circle_at_90%_20%,rgba(var(--accent-rgb),0.18),transparent_50%),var(--bg-glass)] p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:p-16">
+        <Reveal variant="project"><div className="relative grid gap-10 overflow-hidden border border-[var(--line)] bg-[radial-gradient(circle_at_90%_20%,rgba(var(--accent-rgb),0.18),transparent_50%),var(--bg-glass)] p-8 sm:p-12 lg:grid-cols-[1.3fr_1fr] lg:items-center lg:p-16">
           <Gear className="animate-spin-slower pointer-events-none absolute -bottom-20 -right-20 w-72 text-white/[0.04]" />
           <div className="relative">
             <p className="font-display max-w-xl text-4xl text-[var(--text-strong)] md:text-5xl">
@@ -73,7 +74,7 @@ export async function Footer() {
               </NeonButton>
             ) : null}
           </div>
-        </div>
+        </div></Reveal>
       </div>
 
       <div className="surface-dark border-t border-[var(--line)]">
@@ -158,7 +159,7 @@ function FooterColumn({
           <li key={link.href}>
             <Link
               href={link.href}
-              className="text-[var(--text-body)] transition hover:text-[var(--text-strong)]"
+              className="inline-block text-[var(--text-body)] transition hover:translate-x-1 hover:text-[var(--neon-cyan)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] motion-reduce:transform-none"
             >
               {link.label}
             </Link>

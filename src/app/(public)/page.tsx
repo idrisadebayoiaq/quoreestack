@@ -5,12 +5,17 @@ import { pageMetadata } from "@/lib/seo";
 import { HeroPortrait } from "@/components/hero/HeroPortrait";
 import { Reveal } from "@/components/animations/Reveal";
 import { SectionHeading } from "@/components/animations/SectionHeading";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { ServiceCard } from "@/components/cards/ContentCards";
 import { ClientLogoStrip } from "@/components/trust/TrustSections";
 import { NeonButton } from "@/components/ui/NeonButton";
 import { StatCounter } from "@/components/ui/StatCounter";
 import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { PackagesGrid } from "@/components/packages/PackagesGrid";
+import { BudgetOffer } from "@/components/packages/BudgetOffer";
+import { EntryOffer } from "@/components/packages/EntryOffer";
+import { CampusOsShowcase } from "@/components/home/CampusOsShowcase";
+import { HeroHeadline, HeroStep } from "@/components/animations/HeroSequence";
 import { HomeAboutSection } from "@/components/about/HomeAboutSection";
 import { WorkShowcase } from "@/components/home/WorkShowcase";
 import { TestimonialCards } from "@/components/home/TestimonialCards";
@@ -66,18 +71,6 @@ const tickerItems = [
   "Launch & support",
 ];
 
-function AccentLastWord({ text }: { text: string }) {
-  const trimmed = text.trim();
-  const split = trimmed.lastIndexOf(" ");
-  if (split < 0) return <span className="text-[var(--neon-cyan)]">{trimmed}</span>;
-  return (
-    <>
-      {trimmed.slice(0, split)}{" "}
-      <span className="text-[var(--neon-cyan)]">{trimmed.slice(split + 1)}</span>
-    </>
-  );
-}
-
 function Readout({ children, className }: { children: React.ReactNode; className?: string }) {
   return (
     <span
@@ -130,29 +123,27 @@ export default async function HomePage() {
         />
         <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-16 sm:px-6 md:pb-20 md:pt-24 lg:min-h-[calc(100vh-7rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
           <div className="max-w-2xl">
-            <p className="animate-hero-rise font-mono-label tag-dash text-xs uppercase tracking-[0.18em] text-[var(--neon-cyan)]">
+            <HeroStep delay={0}><p className="font-mono-label tag-dash text-xs uppercase tracking-[0.18em] text-[var(--neon-cyan)]">
               {siteConfig.name} · {siteConfig.author}
-            </p>
-            <h1 className="animate-hero-rise-delay font-display mt-6 text-[3.25rem] text-[var(--text-strong)] sm:text-7xl lg:text-[5.5rem] xl:text-[6.5rem]">
-              <AccentLastWord text={hero?.headline ?? "Systems that ship."} />
-            </h1>
-            <p className="animate-hero-rise-delay-2 mt-6 max-w-xl text-lg leading-8 text-[var(--text-muted)] md:mt-7 md:text-[1.15rem]">
+            </p></HeroStep>
+            <HeroHeadline text={hero?.headline ?? "Systems that ship."} className="font-display mt-6 text-[3.25rem] text-[var(--text-strong)] sm:text-7xl lg:text-[5.5rem] xl:text-[6.5rem]" />
+            <HeroStep delay={0.48}><p className="mt-6 max-w-xl text-lg leading-8 text-[var(--text-muted)] md:mt-7 md:text-[1.15rem]">
               {hero?.subheadline ??
                 "Websites, Android apps, and backends engineered end to end — from first brief to production."}
-            </p>
-            <div className="animate-hero-rise-delay-2 mt-10 flex flex-wrap items-center gap-3">
+            </p></HeroStep>
+            <HeroStep delay={0.62}><div className="mt-10 flex flex-wrap items-center gap-3">
               <NeonButton href="/start">Start a project</NeonButton>
               {channels.bookingUrl ? (
                 <NeonButton href={channels.bookingUrl} variant="secondary">
                   Book a 20-min call
                 </NeonButton>
               ) : null}
-            </div>
-            <div className="animate-hero-rise-delay-2 mt-10">
+            </div></HeroStep>
+            <HeroStep delay={0.76}><div className="mt-10">
               <AvailabilityBadge availability={availability} />
-            </div>
+            </div></HeroStep>
           </div>
-          <div className="relative mx-auto -mb-16 w-full max-w-[22rem] self-end sm:max-w-[26rem] md:-mb-20 lg:mx-0 lg:max-w-none">
+          <HeroStep visual delay={0.28} className="relative mx-auto -mb-16 w-full max-w-[22rem] self-end sm:max-w-[26rem] md:-mb-20 lg:mx-0 lg:max-w-none">
             <div
               aria-hidden
               className="absolute left-1/2 top-0 aspect-square w-[98%] -translate-x-1/2 rounded-full border border-dashed border-[var(--line)]"
@@ -167,7 +158,7 @@ export default async function HomePage() {
             />
             <Readout className="left-0 top-[6%]">Stack · Next.js</Readout>
             <Readout className="right-0 top-[30%] hidden sm:flex">DB · PostgreSQL</Readout>
-          </div>
+          </HeroStep>
         </div>
       </section>
 
@@ -192,6 +183,8 @@ export default async function HomePage() {
           <p className="text-[var(--text-muted)]">Case studies will appear here once published.</p>
         )}
       </section>
+
+      <CampusOsShowcase />
 
       {testimonials.length ? (
         <section id="reviews" className="border-y border-[var(--line)] bg-[var(--bg-secondary)]/50">
@@ -227,7 +220,7 @@ export default async function HomePage() {
         {featuredServices.length ? (
           <div className="grid gap-6 md:grid-cols-3">
             {featuredServices.map((service, index) => (
-              <Reveal key={service.id} delay={index * 0.06} className="h-full">
+              <Reveal key={service.id} delay={index * 0.06} variant="card" className="h-full">
                 <ServiceCard service={service} />
               </Reveal>
             ))}
@@ -235,7 +228,9 @@ export default async function HomePage() {
         ) : null}
       </section>
 
+      <Reveal variant="card"><EntryOffer /></Reveal>
       <PackagesGrid packages={engagementPackages} title="Transparent starting prices" />
+      <Reveal variant="card"><BudgetOffer /></Reveal>
 
       {engagementTerms?.length ? (
         <section id="engagements" className="mx-auto max-w-6xl px-4 pb-24 md:px-6">
@@ -269,22 +264,7 @@ export default async function HomePage() {
 
       <section id="faq" className="mx-auto max-w-4xl px-4 py-24 md:px-6">
         <SectionHeading eyebrow="FAQ" title="Quick answers" />
-        <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="group py-6">
-              <summary className="font-display flex cursor-pointer list-none items-center justify-between gap-6 text-xl !font-semibold text-[var(--text-strong)] md:text-2xl">
-                {faq.question}
-                <span
-                  aria-hidden
-                  className="text-3xl font-light text-[var(--neon-cyan)] transition group-open:rotate-45"
-                >
-                  +
-                </span>
-              </summary>
-              <p className="max-w-3xl pt-4 leading-8 text-[var(--text-muted)]">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion items={faqs} large />
         <p className="mt-8 text-[var(--text-muted)]">
           More in the{" "}
           <Link

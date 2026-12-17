@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/animations/Reveal";
 import { SectionHeading } from "@/components/animations/SectionHeading";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { NeonButton } from "@/components/ui/NeonButton";
 import { siteConfig } from "@/lib/utils";
 
@@ -67,21 +68,7 @@ export default function FaqPage() {
       <Reveal>
         <section className="mx-auto max-w-4xl px-4 py-16 md:px-6">
           <SectionHeading index={1} eyebrow="Common questions" title="Quick clarity" />
-          <div className="mt-4 divide-y divide-[var(--border-glow)] border-y border-[var(--border-glow)]">
-            {faqs.map((faq) => (
-              <details key={faq.question} className="group py-5">
-                <summary className="font-display flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-[var(--text-strong)]">
-                  {faq.question}
-                  <span className="font-mono-label text-[var(--neon-cyan)] transition group-open:rotate-45">
-                    +
-                  </span>
-                </summary>
-                <p className="max-w-3xl pt-4 text-sm leading-7 text-[var(--text-muted)]">
-                  {faq.answer}
-                </p>
-              </details>
-            ))}
-          </div>
+          <FaqAccordion items={faqs} className="mt-4" />
         </section>
       </Reveal>
 

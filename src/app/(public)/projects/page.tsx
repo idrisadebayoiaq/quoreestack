@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { Reveal } from "@/components/animations/Reveal";
 import { SectionHeading } from "@/components/animations/SectionHeading";
-import {
-  CategoryCard,
-  ProjectCard,
-  SectionCta,
-} from "@/components/cards/ContentCards";
+import { CategoryCard, SectionCta } from "@/components/cards/ContentCards";
+import { ProjectsExplorer } from "@/components/projects/ProjectsExplorer";
+import { CampusOsShowcase } from "@/components/home/CampusOsShowcase";
 import { NeonButton } from "@/components/ui/NeonButton";
 import {
   getPublishedCategories,
@@ -99,13 +97,7 @@ export default async function ProjectsPage() {
         <section className="mx-auto max-w-6xl px-4 py-16 md:px-6">
           <SectionHeading index={3} eyebrow="Archive" title="All Projects" />
           {projects.length ? (
-            <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project, index) => (
-                <Reveal key={project.id} delay={index * 0.04}>
-                  <ProjectCard project={project} />
-                </Reveal>
-              ))}
-            </div>
+            <ProjectsExplorer projects={projects} />
           ) : (
             <div className="border border-[var(--border-glow)] bg-[var(--bg-glass)] p-8 text-center">
               <p className="font-display text-xl text-[var(--text-strong)]">Case studies coming soon</p>
@@ -119,6 +111,8 @@ export default async function ProjectsPage() {
           )}
         </section>
       </Reveal>
+
+      <CampusOsShowcase />
 
       <Reveal>
         <section className="mx-auto max-w-6xl px-4 py-16 md:px-6">

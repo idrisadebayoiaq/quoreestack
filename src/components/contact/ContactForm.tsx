@@ -48,7 +48,7 @@ export function ContactForm({
 
   useEffect(() => {
     try {
-      const raw = sessionStorage.getItem("quorestack-brief");
+      const raw = sessionStorage.getItem("quoreestack-brief") ?? sessionStorage.getItem("quorestack-brief");
       if (!raw) return;
       const brief = JSON.parse(raw) as {
         budget?: string;
@@ -58,6 +58,7 @@ export function ContactForm({
       if (brief.subject && !defaultSubject) setSubject(brief.subject);
       if (brief.budget && !defaultBudget) setBudget(brief.budget);
       if (brief.message && !defaultMessage) setMessage(brief.message);
+      sessionStorage.removeItem("quoreestack-brief");
       sessionStorage.removeItem("quorestack-brief");
     } catch {
       // ignore malformed brief payloads
@@ -76,7 +77,7 @@ export function ContactForm({
       setSubject("");
       setBudget("");
       setMessage("");
-      localStorage.setItem("quorestack-contact-sent", String(Date.now()));
+      localStorage.setItem("quoreestack-contact-sent", String(Date.now()));
     }
   }, [state]);
 
@@ -89,7 +90,7 @@ export function ContactForm({
       return;
     }
 
-    const lastSubmission = Number(localStorage.getItem("quorestack-contact-sent") ?? 0);
+    const lastSubmission = Number(localStorage.getItem("quoreestack-contact-sent") ?? localStorage.getItem("quorestack-contact-sent") ?? 0);
     if (Date.now() - lastSubmission < 60_000) {
       event.preventDefault();
       setClientError("Message already transmitted. Please wait one minute before retrying.");

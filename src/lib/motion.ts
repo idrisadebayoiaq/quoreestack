@@ -4,7 +4,18 @@ export type RevealVariant =
   | "fade-left"
   | "fade-right"
   | "scale"
-  | "blur";
+  | "blur"
+  | "text"
+  | "card"
+  | "project";
+
+export const motionTokens = {
+  duration: { micro: 0.15, base: 0.3, reveal: 0.6, hero: 0.8 },
+  ease: [0.22, 1, 0.36, 1] as const,
+  stagger: 0.06,
+  distance: { text: 24, card: 32, mediaScale: 1.04 },
+  spring: { stiffness: 260, damping: 30 },
+} as const;
 
 const variants: RevealVariant[] = [
   "fade-up",

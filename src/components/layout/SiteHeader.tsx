@@ -37,21 +37,18 @@ export async function SiteHeader() {
         label: service.name,
       })),
     },
-    {
-      href: "/apps",
-      label: "Apps",
-      children: (apps ?? []).map((app) => ({
-        href: `/apps/${app.slug}`,
-        label: app.name,
-      })),
-    },
+    { href: "/process/discover", label: "Process" },
     { href: "/pricing", label: "Pricing" },
     { href: "/about", label: "About" },
+    { href: "/contact", label: "Contact" },
     {
       href: "/industries",
       label: "More",
       children: [
+        { href: "/apps", label: "Apps" },
+        ...(apps ?? []).map((app) => ({ href: `/apps/${app.slug}`, label: app.name })),
         { href: "/industries", label: "Industries" },
+        { href: "/categories", label: "Categories" },
         { href: "/reviews", label: "Reviews" },
         { href: "/blog", label: "Blog" },
         { href: "/stack", label: "Stack" },

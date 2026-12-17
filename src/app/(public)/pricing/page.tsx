@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { PackagesGrid } from "@/components/packages/PackagesGrid";
+import { BudgetOffer } from "@/components/packages/BudgetOffer";
+import { EntryOffer } from "@/components/packages/EntryOffer";
 import { Reveal } from "@/components/animations/Reveal";
 import { SectionHeading } from "@/components/animations/SectionHeading";
 import { NeonButton } from "@/components/ui/NeonButton";
@@ -31,8 +33,7 @@ export default async function PricingPage() {
             Clear engagement paths
           </h1>
           <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--text-muted)]">
-            Pick a starting package or tell me your scope. Quotes stay tied to outcomes —
-            not vague hourly mystery.
+            Pick a starting package, or tell me your budget and I will confirm what I can deliver inside it. Quotes stay tied to outcomes, not vague hourly mystery.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <NeonButton href="/start">Start a project</NeonButton>
@@ -43,13 +44,19 @@ export default async function PricingPage() {
         </div>
       </section>
 
-      <Reveal>
+      <Reveal variant="card"><EntryOffer /></Reveal>
+
+      <Reveal variant="card">
         <div className="mx-auto max-w-6xl px-4 py-16 md:px-6">
           <PackagesGrid packages={packages} />
         </div>
       </Reveal>
 
-      <Reveal>
+      <Reveal variant="card">
+        <BudgetOffer />
+      </Reveal>
+
+      <Reveal variant="text">
         <section className="mx-auto max-w-4xl px-4 pb-24 text-center md:px-6">
           <SectionHeading
             index={2}

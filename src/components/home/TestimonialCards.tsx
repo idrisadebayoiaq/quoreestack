@@ -1,3 +1,4 @@
+import { Reveal } from "@/components/animations/Reveal";
 import type { Testimonial } from "@/lib/data/content";
 
 function initials(name: string) {
@@ -27,12 +28,12 @@ export function TestimonialCards({ testimonials }: { testimonials: Testimonial[]
           : "grid gap-6 md:grid-cols-2"
       }
     >
-      {testimonials.map((item) => {
+      {testimonials.map((item, index) => {
         const photo = realPhoto(item);
         return (
+          <Reveal key={item.id} variant="card" delay={index * 0.08} className="h-full">
           <figure
-            key={item.id}
-            className="corner-tick flex h-full min-w-0 flex-col rounded-[var(--radius)] border border-[var(--line)] bg-[var(--bg-glass)] p-6 sm:p-8"
+            className="corner-tick group flex h-full min-w-0 flex-col rounded-[var(--radius)] border border-[var(--line)] bg-[var(--bg-glass)] p-6 transition duration-300 hover:-translate-y-1 hover:border-[rgba(var(--accent-rgb),0.45)] focus-within:border-[rgba(var(--accent-rgb),0.45)] motion-reduce:transform-none sm:p-8"
           >
             <span aria-hidden className="font-display text-6xl leading-[0.6] text-[var(--neon-cyan)]">
               “
@@ -60,6 +61,7 @@ export function TestimonialCards({ testimonials }: { testimonials: Testimonial[]
               </div>
             </figcaption>
           </figure>
+          </Reveal>
         );
       })}
     </div>

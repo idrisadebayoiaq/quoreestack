@@ -15,13 +15,9 @@ const goals = [
   "Improve an existing product",
 ];
 
-const budgets = [
-  "Under ₦500k / $400",
-  "₦500k–₦1.5m / $400–$1,200",
-  "₦1.5m–₦4m / $1,200–$3,000",
-  "₦4m+ / $3,000+",
-  "Not sure yet",
-];
+import { budgetRanges } from "@/components/packages/BudgetOffer";
+
+const budgets = budgetRanges as unknown as string[];
 
 const timelines = ["ASAP", "2–4 weeks", "1–2 months", "3+ months", "Flexible"];
 
@@ -59,12 +55,13 @@ export function BriefBuilder({ packages }: { packages: EngagementPackage[] }) {
   const initialService = searchParams.get("service") ?? "";
   const initialProject = searchParams.get("project") ?? "";
   const initialApp = searchParams.get("app") ?? "";
+  const initialBudget = searchParams.get("budget") ?? "";
 
   const [step, setStep] = useState(0);
   const [brief, setBrief] = useState<BriefState>({
     goal: resolveInitialGoal(initialService, initialProject, initialApp),
     packageSlug: initialPackage,
-    budget: "",
+    budget: initialBudget === "custom" ? "" : initialBudget,
     timeline: "",
     details: initialService
       ? `Interested in the ${initialService.replace(/-/g, " ")} service.`
@@ -126,7 +123,7 @@ export function BriefBuilder({ packages }: { packages: EngagementPackage[] }) {
 
     if (typeof window !== "undefined") {
       sessionStorage.setItem(
-        "quorestack-brief",
+        "quoreestack-brief",
         JSON.stringify({
           budget: brief.budget,
           message,
@@ -221,7 +218,7 @@ export function BriefBuilder({ packages }: { packages: EngagementPackage[] }) {
           <div>
             <h2 className="font-display text-2xl text-[var(--text-strong)]">Budget & timeline</h2>
             <p className="mt-2 text-sm text-[var(--text-muted)]">
-              This helps me propose a realistic scope.
+              Tell me your budget and I will confirm what I can deliver inside it. This helps me propose a realistic scope.
             </p>
           </div>
           <div>
@@ -244,6 +241,10 @@ export function BriefBuilder({ packages }: { packages: EngagementPackage[] }) {
                 </button>
               ))}
             </div>
+          </div>
+          <div>
+            <label htmlFor="custom-budget" className="font-mono-label mb-3 block text-[10px] uppercase tracking-wider text-[var(--text-muted)]">Or state your exact budget</label>
+            <input id="custom-budget" value={budgets.includes(brief.budget) ? "" : brief.budget} onChange={(event) => setBrief((current) => ({ ...current, budget: event.target.value }))} placeholder="Example: ₦350,000 or $500" maxLength={80} className="w-full max-w-md rounded-sm border border-[var(--border-glow)] bg-[var(--field)] px-4 py-3 text-[var(--text-strong)] outline-none focus:border-[var(--neon-cyan)]" />
           </div>
           <div>
             <p className="font-mono-label mb-3 text-[10px] uppercase tracking-wider text-[var(--text-muted)]">

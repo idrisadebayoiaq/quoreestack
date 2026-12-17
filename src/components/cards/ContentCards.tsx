@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ArrowUpRight, ExternalLink } from "lucide-react";
 import { GlowCard } from "@/components/ui/GlowCard";
+import { RevealImage } from "@/components/animations/RevealImage";
+import { TiltCard } from "@/components/animations/TiltCard";
 import { NeonButton } from "@/components/ui/NeonButton";
 import type { Blog, Project, Service, Category } from "@/lib/data/content";
 import { originLabels, projectOrigin } from "@/lib/projects";
@@ -14,22 +16,24 @@ export function ProjectCard({ project }: { project: Project }) {
     : [];
 
   return (
+    <TiltCard className="h-full">
     <GlowCard className="flex h-full flex-col p-0">
       <Link
         href={`/projects/${project.slug}`}
         data-cursor="hover"
-        className="block flex-1"
+        className="block flex-1 focus-visible:outline-none"
       >
         {project.thumbnail_url ? (
           <div className="relative aspect-[16/10] overflow-hidden">
-            <Image
+            <RevealImage
               src={project.thumbnail_url}
               alt=""
               fill
               sizes="(min-width: 768px) 30vw, 100vw"
-              className="object-cover object-top transition duration-500 group-hover:scale-105"
+              className="scale-[1.02] object-cover object-top transition duration-700 ease-out group-hover:scale-110 group-focus-within:scale-110 motion-reduce:transform-none"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-[var(--scrim)] via-transparent to-transparent" />
+            <div aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/15 to-transparent transition duration-700 group-hover:translate-x-full group-focus-within:translate-x-full motion-reduce:hidden" />
           </div>
         ) : null}
         <div className="p-6 pb-4">
@@ -45,7 +49,7 @@ export function ProjectCard({ project }: { project: Project }) {
             </span>
             {project.year ? <span>{project.year}</span> : null}
           </span>
-          <h3 className="font-display mb-2 text-xl text-[var(--text-strong)]">{project.title}</h3>
+          <h3 className="font-display mb-2 flex items-start justify-between gap-3 text-xl text-[var(--text-strong)]"><span className="transition group-hover:text-[var(--neon-cyan)] group-focus-within:text-[var(--neon-cyan)]">{project.title}</span><ArrowUpRight aria-hidden className="mt-1 size-4 shrink-0 text-[var(--text-muted)] transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[var(--neon-cyan)] motion-reduce:transform-none" /></h3>
           <p className="mb-4 text-[var(--text-muted)]">
             {project.short_description}
           </p>
@@ -68,10 +72,10 @@ export function ProjectCard({ project }: { project: Project }) {
           ) : null}
           {project.tech_stack?.length ? (
             <div className="flex flex-wrap gap-2">
-              {project.tech_stack.slice(0, 4).map((tech) => (
+              {project.tech_stack.slice(0, 4).map((tech, index) => (
                 <span
                   key={tech}
-                  className="font-mono-label rounded-sm border border-[var(--border-glow)] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--text-muted)]"
+                  className="font-mono-label rounded-sm border border-[var(--border-glow)] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--text-muted)] transition duration-300 group-hover:-translate-y-0.5 motion-reduce:transform-none" style={{transitionDelay:`${index*40}ms`}}
                 >
                   {tech}
                 </span>
@@ -93,6 +97,7 @@ export function ProjectCard({ project }: { project: Project }) {
         </div>
       ) : null}
     </GlowCard>
+    </TiltCard>
   );
 }
 
@@ -106,7 +111,7 @@ export function ServiceCard({ service }: { service: Service }) {
             alt=""
             fill
             sizes="(min-width: 768px) 30vw, 100vw"
-            className="object-cover transition duration-500 group-hover:scale-105"
+            className="scale-[1.03] object-cover transition duration-700 ease-out group-hover:scale-[1.08] motion-reduce:scale-100"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[var(--scrim)] via-transparent to-transparent" />
         </div>
@@ -118,10 +123,10 @@ export function ServiceCard({ service }: { service: Service }) {
         </p>
         {service.technologies?.length ? (
           <div className="flex flex-wrap gap-2">
-            {service.technologies.slice(0, 4).map((tech) => (
+            {service.technologies.slice(0, 4).map((tech, index) => (
               <span
                 key={tech}
-                className="font-mono-label rounded-sm border border-[var(--border-glow)] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--text-muted)]"
+                className="font-mono-label rounded-sm border border-[var(--border-glow)] px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--text-muted)] transition duration-300 group-hover:-translate-y-0.5 motion-reduce:transform-none" style={{transitionDelay:`${index*40}ms`}}
               >
                 {tech}
               </span>

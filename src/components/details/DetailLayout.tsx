@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { cn, isOptimizableImage } from "@/lib/utils";
+import { Reveal } from "@/components/animations/Reveal";
 
 type HeroFact = {
   label: string;
@@ -40,7 +41,7 @@ export function DetailHero({
         }}
       />
       <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-20 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
-        <div>
+        <Reveal variant="text"><div>
           <p
             className="font-mono-label mb-4 text-xs uppercase tracking-[0.35em]"
             style={{ color: accentColor }}
@@ -68,8 +69,8 @@ export function DetailHero({
               ))}
             </dl>
           ) : null}
-        </div>
-        <div className="hud-corners relative aspect-[16/10] overflow-hidden rounded-sm border border-[var(--border-glow)] bg-[var(--bg-glass)]">
+        </div></Reveal>
+        <Reveal variant="project"><div className="group hud-corners relative aspect-[16/10] overflow-hidden rounded-sm border border-[var(--border-glow)] bg-[var(--bg-glass)]">
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -78,7 +79,7 @@ export function DetailHero({
               unoptimized={!isOptimizableImage(imageUrl)}
               priority
               sizes="(min-width: 1024px) 44vw, 100vw"
-              className="object-cover object-top"
+              className="scale-[1.03] object-cover object-top transition duration-700 ease-out group-hover:scale-110 motion-reduce:transform-none"
             />
           ) : (
             <div className="flex h-full items-center justify-center">
@@ -96,7 +97,7 @@ export function DetailHero({
               </div>
             </div>
           )}
-        </div>
+        </div></Reveal>
       </div>
     </section>
   );
@@ -211,11 +212,11 @@ export function MediaGallery({
   return (
     <div className="grid gap-5 md:grid-cols-2">
       {images.map((image, index) => (
+        <Reveal key={`${image}-${index}`} variant="project" delay={Math.min(index,4)*0.05} className={cn(index === 0 && images.length % 2 === 1 && "md:col-span-2")}>
         <div
           key={`${image}-${index}`}
           className={cn(
             "hud-corners relative aspect-[16/10] overflow-hidden rounded-sm border border-[var(--border-glow)] bg-[var(--bg-glass)]",
-            index === 0 && images.length % 2 === 1 && "md:col-span-2",
           )}
         >
           <Image
@@ -228,9 +229,10 @@ export function MediaGallery({
                 ? "(min-width: 1152px) 1104px, 100vw"
                 : "(min-width: 1152px) 552px, (min-width: 768px) 50vw, 100vw"
             }
-            className="object-cover object-top transition duration-500 hover:scale-[1.02]"
+            className="scale-[1.02] object-cover object-top transition duration-700 ease-out hover:scale-110 motion-reduce:transform-none"
           />
         </div>
+        </Reveal>
       ))}
     </div>
   );

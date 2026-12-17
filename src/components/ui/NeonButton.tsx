@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { Magnetic } from "@/components/animations/Magnetic";
 
 type NeonButtonProps = {
   children: React.ReactNode;
@@ -32,7 +33,7 @@ export function NeonButton({
   disabled,
 }: NeonButtonProps) {
   const classes = cn(
-    "font-display inline-flex items-center justify-center gap-2 text-[17px] font-semibold uppercase tracking-[0.08em] transition duration-200 disabled:opacity-50 [&_svg]:transition-transform hover:[&_svg]:translate-x-1",
+    "font-display inline-flex min-h-11 items-center justify-center gap-2 text-[17px] font-semibold uppercase tracking-[0.08em] transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-primary)] disabled:opacity-50 motion-reduce:transform-none [&_svg]:transition-transform hover:[&_svg]:translate-x-1",
     variants[variant],
     className,
   );
@@ -41,7 +42,7 @@ export function NeonButton({
     const external = /^https?:\/\//i.test(href);
     if (external) {
       return (
-        <a
+        <Magnetic><a
           href={href}
           target="_blank"
           rel="noopener noreferrer"
@@ -49,18 +50,18 @@ export function NeonButton({
           className={classes}
         >
           {children}
-        </a>
+        </a></Magnetic>
       );
     }
     return (
-      <Link href={href} data-cursor="hover" className={classes}>
+      <Magnetic><Link href={href} data-cursor="hover" className={classes}>
         {children}
-      </Link>
+      </Link></Magnetic>
     );
   }
 
   return (
-    <button
+    <Magnetic><button
       type={type}
       onClick={onClick}
       disabled={disabled}
@@ -68,6 +69,6 @@ export function NeonButton({
       className={classes}
     >
       {children}
-    </button>
+    </button></Magnetic>
   );
 }

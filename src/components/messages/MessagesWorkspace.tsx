@@ -80,7 +80,7 @@ export function MessagesWorkspace({
       ? active?.profiles
       : adminProfile || {
           id: "admin",
-          email: "admin@quorestack.dev",
+          email: "admin@quoreestack.online",
           full_name: "Quoreeb Adebayo",
           avatar_url: null,
           role: "admin" as const,
@@ -139,7 +139,7 @@ export function MessagesWorkspace({
   useEffect(() => {
     const supabase = createClient();
     const channel = supabase
-      .channel(`quorestack-messages-${mode}`)
+      .channel(`quoreestack-messages-${mode}`)
       .on(
         "postgres_changes",
         { event: "INSERT", schema: "public", table: "messages" },

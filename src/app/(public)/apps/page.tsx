@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, Download, ShieldCheck, Smartphone } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { SectionHeading } from "@/components/animations/SectionHeading";
+import { FaqAccordion } from "@/components/ui/FaqAccordion";
 import { AppsCatalog } from "@/components/apps/AppsCatalog";
 import { NeonButton } from "@/components/ui/NeonButton";
 import { createClient } from "@/lib/supabase/server";
@@ -187,17 +188,7 @@ export default async function AppsPage() {
       <Reveal>
       <section className="mx-auto max-w-4xl px-4 py-20 md:px-6">
         <SectionHeading index={3} eyebrow="Field notes" title="Frequently Asked Questions" />
-        <div className="divide-y divide-[var(--border-glow)] border-y border-[var(--border-glow)]">
-          {faqs.map((faq) => (
-            <details key={faq.question} className="group py-5">
-              <summary className="font-display flex cursor-pointer list-none items-center justify-between gap-6 text-lg text-[var(--text-strong)]">
-                {faq.question}
-                <span className="font-mono-label text-[var(--neon-cyan)] transition group-open:rotate-45">+</span>
-              </summary>
-              <p className="max-w-3xl pt-4 text-sm leading-7 text-[var(--text-muted)]">{faq.answer}</p>
-            </details>
-          ))}
-        </div>
+        <FaqAccordion items={faqs} />
       </section>
       </Reveal>
     </main>

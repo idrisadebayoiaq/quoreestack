@@ -1,10 +1,12 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import type { Project } from "@/lib/data/content";
 import { originLabels, projectOrigin } from "@/lib/projects";
 import { cn, isOptimizableImage } from "@/lib/utils";
 import { Reveal } from "@/components/animations/Reveal";
+import { Parallax } from "@/components/animations/Parallax";
+import { RevealImage } from "@/components/animations/RevealImage";
+import { TiltCard } from "@/components/animations/TiltCard";
 
 function OriginTag({ project }: { project: Project }) {
   const origin = projectOrigin(project);
@@ -30,6 +32,7 @@ function ShowcaseItem({
   large?: boolean;
 }) {
   return (
+    <TiltCard>
     <Link href={`/projects/${project.slug}`} className="group block">
       <div
         className={cn(
@@ -38,15 +41,16 @@ function ShowcaseItem({
         )}
       >
         {project.thumbnail_url ? (
-          <Image
+          <Parallax amount={large ? 12 : 8} className="absolute -inset-y-4 inset-x-0"><RevealImage
             src={project.thumbnail_url}
             alt={`${project.title} website`}
             fill
             unoptimized={!isOptimizableImage(project.thumbnail_url)}
             sizes={large ? "(min-width: 1152px) 1104px, 100vw" : "(min-width: 1152px) 540px, (min-width: 768px) 50vw, 100vw"}
-            className="object-cover object-top transition duration-700 ease-out group-hover:scale-[1.025]"
-          />
+            className="scale-[1.04] object-cover object-top transition duration-700 ease-out group-hover:scale-[1.07] motion-reduce:scale-100"
+          /></Parallax>
         ) : null}
+        <div aria-hidden className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/10 to-transparent transition duration-700 group-hover:translate-x-full motion-reduce:hidden" />
       </div>
       <div className="mt-5 flex items-start justify-between gap-6">
         <div>
@@ -77,6 +81,7 @@ function ShowcaseItem({
         />
       </div>
     </Link>
+    </TiltCard>
   );
 }
 
@@ -86,13 +91,13 @@ export function WorkShowcase({ projects }: { projects: Project[] }) {
 
   return (
     <div className="space-y-16">
-      <Reveal>
+      <Reveal variant="project">
         <ShowcaseItem project={lead} large />
       </Reveal>
       {rest.length ? (
         <div className="grid gap-x-8 gap-y-16 md:grid-cols-2">
           {rest.map((project, index) => (
-            <Reveal key={project.id} delay={index * 0.06}>
+            <Reveal key={project.id} delay={index * 0.06} variant={index % 2 ? "fade-right" : "fade-left"}>
               <ShowcaseItem project={project} />
             </Reveal>
           ))}

@@ -30,7 +30,7 @@ export function animationForIndex(index: 1 | 2 | 3 | 4 | 5): HeadingAnimation {
 }
 
 const headingClass =
-  "font-display text-4xl text-[var(--text-strong)] sm:text-5xl md:text-[3.5rem] text-balance";
+  "font-display text-4xl sm:text-5xl md:text-[3.5rem] text-balance";
 const eyebrowClass =
   "font-mono-label tag-dash mb-5 text-xs uppercase tracking-[0.18em] text-[var(--neon-cyan)]";
 
@@ -48,7 +48,7 @@ export function SectionHeading({
     return (
       <div ref={ref} className={cn("mb-10", className)}>
         {eyebrow ? <p className={eyebrowClass}>{eyebrow}</p> : null}
-        <Tag className={headingClass}>{title}</Tag>
+        <Tag className={`${headingClass} heading-shimmer`}>{title}</Tag>
       </div>
     );
   }
@@ -57,12 +57,20 @@ export function SectionHeading({
     <motion.div
       ref={ref}
       className={cn("mb-10", className)}
-      initial={{ opacity: 0, y: 14 }}
-      animate={inView ? { opacity: 1, y: 0 } : {}}
+      initial={{ opacity: 0 }}
+      animate={inView ? { opacity: 1 } : {}}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
     >
       {eyebrow ? <p className={eyebrowClass}>{eyebrow}</p> : null}
-      <Tag className={headingClass}>{title}</Tag>
+      <Tag className={headingClass} aria-label={title}>
+        {title.split(" ").map((word, i) => (
+          <span key={`${word}-${i}`} aria-hidden className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+            <motion.span className="heading-shimmer inline-block" initial={{ y: "110%" }} animate={inView ? { y: 0 } : {}} transition={{ duration: 0.65, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}>
+              {word}{i < title.split(" ").length - 1 ? "\u00a0" : ""}
+            </motion.span>
+          </span>
+        ))}
+      </Tag>
     </motion.div>
   );
 }

@@ -24,16 +24,16 @@ export function PackagesGrid({
         <article
           key={item.slug}
           className={cn(
-            "corner-tick hover-bar flex h-full flex-col overflow-hidden rounded-[var(--radius)] border p-7",
+            "pricing-card corner-tick hover-bar flex h-full flex-col overflow-hidden rounded-[var(--radius)] border p-7",
             item.featured
-              ? "border-[rgba(var(--accent-rgb),0.55)] bg-[radial-gradient(circle_at_85%_0%,rgba(var(--accent-rgb),0.16),transparent_55%),var(--bg-glass)]"
+              ? "pricing-featured border-[rgba(var(--accent-rgb),0.55)] bg-[radial-gradient(circle_at_85%_0%,rgba(var(--accent-rgb),0.16),transparent_55%),var(--bg-glass)] lg:-translate-y-2"
               : "border-[var(--line)] bg-[var(--bg-glass)]",
           )}
         >
           <div className="flex items-center justify-between gap-3">
             <h3 className="font-display text-2xl text-[var(--text-strong)]">{item.name}</h3>
             {item.featured ? (
-              <span className="font-mono-label bg-[var(--neon-cyan)] px-2.5 py-1 text-[10px] uppercase text-[var(--on-accent)]">
+              <span className="pricing-badge font-mono-label bg-[var(--neon-cyan)] px-2.5 py-1 text-[10px] uppercase text-[var(--on-accent)]">
                 Most requested
               </span>
             ) : null}

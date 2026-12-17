@@ -70,10 +70,10 @@ export function Header({
           {navItems.map((item) => {
             const active = isActive(item.href);
             const linkClass = cn(
-              "font-display relative inline-flex items-center gap-1 px-3 py-2 text-[17px] !font-medium tracking-[0.1em] transition after:absolute after:bottom-0 after:left-3 after:h-0.5 after:bg-[var(--neon-cyan)] after:transition-all after:duration-300",
+              "nav-underline font-display relative inline-flex items-center gap-1 px-3 py-2 text-[17px] !font-medium tracking-[0.1em] transition after:absolute after:bottom-0 after:left-3 after:h-0.5 after:w-[calc(100%-1.5rem)] after:origin-left after:bg-[var(--neon-cyan)] after:transition-transform after:duration-300 after:ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--neon-cyan)] motion-reduce:after:transition-none",
               active
-                ? "text-[var(--text-strong)] after:w-[calc(100%-1.5rem)]"
-                : "text-[var(--text-muted)] after:w-0 hover:text-[var(--text-strong)] hover:after:w-[calc(100%-1.5rem)]",
+                ? "text-[var(--text-strong)] after:scale-x-100"
+                : "text-[var(--text-muted)] after:scale-x-0 hover:text-[var(--text-strong)] hover:after:scale-x-100 focus-visible:after:scale-x-100",
             );
 
             if (!item.children?.length) {
@@ -94,7 +94,7 @@ export function Header({
 
             return (
               <div key={item.label} className="group relative">
-                <Link href={item.href} className={linkClass}>
+                <Link href={item.href} aria-current={active ? "page" : undefined} className={linkClass}>
                   {item.label}
                   <ChevronDown className="size-3.5 opacity-60 transition group-hover:rotate-180 group-focus-within:rotate-180" />
                 </Link>
