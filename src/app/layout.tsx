@@ -1,106 +1,20 @@
 import type { Metadata } from "next";
-import { Barlow_Condensed, Inter, JetBrains_Mono } from "next/font/google";
+import { Playfair_Display, Inter, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
-import { siteConfig } from "@/lib/utils";
-import { defaultOgImage } from "@/lib/seo";
-import { getContactChannels } from "@/lib/data/content";
+import { Header, Footer, AnimInit } from "@/components/ui";
 
-const barlowCondensed = Barlow_Condensed({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-barlow",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
-
-const defaultTitle = `${siteConfig.name} — ${siteConfig.title}`;
-const defaultDescription =
-  "Websites that turn local businesses into leads — plus the Android apps and backends behind them. Built by Quoreeb Adebayo.";
+const serif = Playfair_Display({ subsets:["latin"], weight:["500","700","900"], style:["normal","italic"], variable:"--font-serif", display:"swap" });
+const sans = Inter({ subsets:["latin"], variable:"--font-sans", display:"swap" });
+const mono = IBM_Plex_Mono({ subsets:["latin"], weight:["400","500"], variable:"--font-mono", display:"swap" });
 
 export const metadata: Metadata = {
-  title: {
-    default: defaultTitle,
-    template: `%s | ${siteConfig.name}`,
-  },
-  description: defaultDescription,
-  metadataBase: new URL(siteConfig.url),
-  keywords: [
-    "Quoreeb Adebayo",
-    "Web Developer Nigeria",
-    "Small business website",
-    "Full Stack Developer",
-    "Android App Developer",
-    "Next.js Developer",
-    "Supabase Developer",
-  ],
-  authors: [{ name: siteConfig.author, url: siteConfig.url }],
-  creator: siteConfig.author,
-  openGraph: {
-    type: "website",
-    locale: "en_NG",
-    siteName: siteConfig.name,
-    title: defaultTitle,
-    description: defaultDescription,
-    images: [defaultOgImage],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: defaultTitle,
-    description: defaultDescription,
-    images: [defaultOgImage.url],
-  },
-  robots: {
-    index: true,
-    follow: true,
-  },
-  verification: {
-    google: "xoe7djQH5NpCboXFmC5BXMeIyuO87izGcrrufWpm8q8",
-  },
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://quoreestack.online"),
+  title: { default:"Quoreeb Adebayo — QuoreeStack", template:"%s — QuoreeStack" },
+  description:"Quoreeb Adebayo, full-stack developer in Osogbo, Nigeria. Websites, landing pages, booking and enquiry forms, automations, APIs and web apps for small businesses.",
+  openGraph:{ title:"Quoreeb Adebayo — QuoreeStack", type:"website", images:["/images/quoreeb-cutout.png"] },
 };
-
-export default async function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
-  const { socials } = await getContactChannels();
-  const structuredData = {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: siteConfig.author,
-    url: siteConfig.url,
-    image: `${siteConfig.url}/images/quoreeb-adebayo.png`,
-    jobTitle: siteConfig.title,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Osogbo",
-      addressCountry: "NG",
-    },
-    sameAs: socials.map((social) => social.href),
-  };
-
-  return (
-    <html lang="en">
-      <body
-        className={`${barlowCondensed.variable} ${inter.variable} ${jetbrainsMono.variable} antialiased`}
-      >
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-        />
-        {children}
-      </body>
-    </html>
-  );
+export default function RootLayout({children}:{children:React.ReactNode}){
+  return <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`}><body>
+    <Header/><main>{children}</main><Footer/><AnimInit/>
+  </body></html>;
 }
