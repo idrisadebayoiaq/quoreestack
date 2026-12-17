@@ -38,19 +38,21 @@ export function Footer() {
 export function AnimInit() {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    // Replayable: headings/eyebrows animate every time they re-enter view.
     const io = new IntersectionObserver(es => es.forEach(e => {
-      if (!e.isIntersecting) return;
-      const el = e.target as HTMLElement; io.unobserve(el);
-      el.classList.add("in");
+      const el = e.target as HTMLElement;
+      if (!e.isIntersecting) { el.classList.remove("in"); return; }
+      el.classList.remove("in"); void el.offsetWidth; el.classList.add("in");
       const t = el.querySelector<HTMLElement>("[data-type]");
-      if (t && !t.dataset.done) {
-        t.dataset.done = "1"; const full = t.dataset.type || "";
+      if (t) {
+        const full = t.dataset.type || "";
         if (reduced) { t.textContent = full; return; }
+        const token = String(Date.now()) + Math.random(); t.dataset.token = token;
         let i = 0; t.innerHTML = '<span class="caret"></span>';
-        const tick = () => { i++; t.innerHTML = full.slice(0, i) + '<span class="caret"></span>'; if (i < full.length) setTimeout(tick, 34); };
+        const tick = () => { if (t.dataset.token !== token) return; i++; t.innerHTML = full.slice(0, i) + '<span class="caret"></span>'; if (i < full.length) setTimeout(tick, 34); };
         tick();
       }
-    }), { threshold: 0, rootMargin: "0px 0px -5% 0px" });
+    }), { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
     document.querySelectorAll(".reveal,[data-anim],.eyebrow").forEach(el => io.observe(el));
     const fallback = setTimeout(() => document.querySelectorAll(".reveal,[data-anim]").forEach(el => el.classList.add("in")), 2500);
     // 3D tilt
@@ -74,7 +76,7 @@ export function AnimInit() {
     }), { threshold: .6 });
     document.querySelectorAll("[data-count]").forEach(el => cio.observe(el));
     // parallax (mouse + scroll travel), transform only
-    const layers = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
+    const layers = [...document.querySelectorAll<HTMLElement>("[data-parallax]")].filter(el => !el.matches(".arch,.float-chip,.orb,.phone"));
     let mx = 0, my = 0, raf = 0;
     const applyParallax = () => {
       raf = 0;
