@@ -38,11 +38,29 @@ export function Footer() {
 export function AnimInit() {
   useEffect(() => {
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    // Replayable: headings/eyebrows animate every time they re-enter view.
+    // Split headings into word spans for staggered slide/lightning.
+    // Initial hidden state (.armed) is applied by JS only to headings
+    // below the fold, so no-JS/reduced-motion/JS-failure stays readable.
+    if (!reduced) document.querySelectorAll<HTMLElement>("[data-anim]").forEach(el => {
+      if (!el.querySelector(".w") && el.children.length === 0) {
+        const words = (el.textContent || "").trim().split(/\s+/);
+        el.setAttribute("aria-label", words.join(" "));
+        el.innerHTML = words.map((w, i) =>
+          `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(" ");
+      }
+      if (el.getBoundingClientRect().top > innerHeight * .85) el.classList.add("armed");
+    });
+    // Replayable, and only once the heading is WELL into the viewport
+    // (35% visible, bottom 15% excluded) so the animation is seen,
+    // not already settled by the time it scrolls on screen.
     const io = new IntersectionObserver(es => es.forEach(e => {
       const el = e.target as HTMLElement;
-      if (!e.isIntersecting) { el.classList.remove("in"); return; }
-      el.classList.remove("in"); void el.offsetWidth; el.classList.add("in");
+      if (!e.isIntersecting) {
+        el.classList.remove("in");
+        if (!reduced && el.matches("[data-anim]")) el.classList.add("armed");
+        return;
+      }
+      el.classList.remove("armed", "in"); void el.offsetWidth; el.classList.add("in");
       const t = el.querySelector<HTMLElement>("[data-type]");
       if (t) {
         const full = t.dataset.type || "";
@@ -52,9 +70,14 @@ export function AnimInit() {
         const tick = () => { if (t.dataset.token !== token) return; i++; t.innerHTML = full.slice(0, i) + '<span class="caret"></span>'; if (i < full.length) setTimeout(tick, 34); };
         tick();
       }
-    }), { threshold: 0.12, rootMargin: "0px 0px -4% 0px" });
+    }), { threshold: 0.35, rootMargin: "0px 0px -15% 0px" });
     document.querySelectorAll(".reveal,[data-anim],.eyebrow").forEach(el => io.observe(el));
-    const fallback = setTimeout(() => document.querySelectorAll(".reveal,[data-anim]").forEach(el => el.classList.add("in")), 2500);
+    // Above-fold hero name animates visibly on load (not via scroll trigger).
+    const heroTimer = setTimeout(() => {
+      document.querySelectorAll<HTMLElement>(".hero [data-anim],.page-hero [data-anim]")
+        .forEach(el => { el.classList.remove("armed", "in"); void el.offsetWidth; el.classList.add("in"); });
+    }, 180);
+    const fallback = heroTimer;
     // 3D tilt
     const tilts = document.querySelectorAll<HTMLElement>(".tilt");
     const move = (e: PointerEvent) => {

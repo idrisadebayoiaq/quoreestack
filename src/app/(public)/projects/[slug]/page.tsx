@@ -1,6 +1,7 @@
 import Link from "next/link"; import { notFound } from "next/navigation";
 import { getProject, getProjects, getReviews } from "@/lib/data";
 import { Eyebrow, PinnedGallery } from "@/components/ui";
+import { ScrollStory } from "@/components/scroll-story";
 export const revalidate=300;
 export async function generateStaticParams(){ return (await getProjects()).map(p=>({slug:p.slug})); }
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}){ const p=await getProject((await params).slug); return {title:p?.title||"Project",description:p?.summary}; }
@@ -9,6 +10,7 @@ export default async function Page({params}:{params:Promise<{slug:string}>}){
  const all=await getProjects(); const next=all[(all.findIndex(p=>p.slug===slug)+1)%all.length];
  const review=(await getReviews()).find(r=>r.projectSlug===slug);
  return <>
+  <ScrollStory portrait={project.images[0]} project={project.images[1] || project.images[0]} projectTitle={project.title} />
   <section className="page-hero"><div className="wrap"><Eyebrow text={project.category}/><h1 data-anim="lightning">{project.title}</h1><p className="reveal">{project.summary}</p>
   <p className="micro">{project.clientType||""}{project.year?` · ${project.year}`:""} · {project.stack.join(" · ")}</p></div></section>
   <PinnedGallery images={project.images} title={project.title}/>

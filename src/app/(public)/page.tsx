@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { getProjects, getReviews, services } from "@/lib/data";
 import { Eyebrow, BudgetPicker } from "@/components/ui";
+import { ScrollStory } from "@/components/scroll-story";
 export const revalidate = 300;
 
 const svcChips = [
@@ -19,6 +20,7 @@ export default async function Home() {
   const projects = (await getProjects()).slice(0, 4);
   const reviews = await getReviews();
   return <>
+    <ScrollStory portrait="/images/quoreeb-cutout.png" project={projects[0]?.images[0] || "/images/project-starlights-visuals.png"} projectTitle={projects[0]?.title || "Selected work"} />
     <section className="hero"><div className="grain" /><div className="hero-vignette" />
       <div className="wrap">
         <div className="hero-top">
