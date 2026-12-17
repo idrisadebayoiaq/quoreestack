@@ -14,29 +14,12 @@ import { cn } from "@/lib/utils";
  * nothing shifts while animating.
  */
 
-export type TextAnimationVariant =
-  | "lightning"
-  | "sliding"
-  | "typing"
-  | "split-chars"
-  | "word-mask";
-
-export const TEXT_ANIMATION_CYCLE: TextAnimationVariant[] = [
-  "lightning",
-  "sliding",
-  "typing",
-  "word-mask",
-  "split-chars",
-];
-
-/** Deterministic pick so different headings get different animations. */
-export function textVariantForSeed(seed: string): TextAnimationVariant {
-  let hash = 0;
-  for (let i = 0; i < seed.length; i += 1) {
-    hash = (hash * 31 + seed.charCodeAt(i)) >>> 0;
-  }
-  return TEXT_ANIMATION_CYCLE[hash % TEXT_ANIMATION_CYCLE.length];
-}
+export type { TextAnimationVariant } from "@/lib/text-animation";
+export {
+  TEXT_ANIMATION_CYCLE,
+  textVariantForSeed,
+} from "@/lib/text-animation";
+import type { TextAnimationVariant } from "@/lib/text-animation";
 
 function useReveal() {
   const ref = useRef<HTMLSpanElement>(null);

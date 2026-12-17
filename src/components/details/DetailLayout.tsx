@@ -6,8 +6,8 @@ import { Reveal } from "@/components/animations/Reveal";
 import {
   AnimatedText,
   TypingLabel,
-  textVariantForSeed,
 } from "@/components/animations/TextAnimations";
+import { textVariantForSeed } from "@/lib/text-animation";
 
 type HeroFact = {
   label: string;
