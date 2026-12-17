@@ -16,6 +16,7 @@ import { BudgetOffer } from "@/components/packages/BudgetOffer";
 import { EntryOffer } from "@/components/packages/EntryOffer";
 import { CampusOsShowcase } from "@/components/home/CampusOsShowcase";
 import { HeroHeadline, HeroStep } from "@/components/animations/HeroSequence";
+import { TypingLabel } from "@/components/animations/TextAnimations";
 import { HomeAboutSection } from "@/components/about/HomeAboutSection";
 import { WorkShowcase } from "@/components/home/WorkShowcase";
 import { TestimonialCards } from "@/components/home/TestimonialCards";
@@ -27,6 +28,7 @@ import {
   getFeaturedProjects,
   getFeaturedServices,
   getFeaturedTestimonials,
+  getPublishedProjects,
   getPublishedClientLogos,
   getSiteSetting,
   getTrackRecord,
@@ -89,6 +91,7 @@ export default async function HomePage() {
     featuredProjects,
     featuredServices,
     testimonials,
+    allProjects,
     logos,
     packages,
     availability,
@@ -104,6 +107,7 @@ export default async function HomePage() {
     getFeaturedProjects(6),
     getFeaturedServices(3),
     getFeaturedTestimonials(3),
+    getPublishedProjects(),
     getPublishedClientLogos(8),
     getSiteSetting<EngagementPackage[]>("packages"),
     getSiteSetting<AvailabilitySetting>("availability"),
@@ -123,9 +127,7 @@ export default async function HomePage() {
         />
         <div className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-4 pb-16 pt-16 sm:px-6 md:pb-20 md:pt-24 lg:min-h-[calc(100vh-7rem)] lg:grid-cols-[1.1fr_0.9fr] lg:gap-12">
           <div className="max-w-2xl">
-            <HeroStep delay={0}><p className="font-mono-label tag-dash text-xs uppercase tracking-[0.18em] text-[var(--neon-cyan)]">
-              {siteConfig.name} · {siteConfig.author}
-            </p></HeroStep>
+            <HeroStep delay={0}><TypingLabel text={`${siteConfig.name} · ${siteConfig.author}`} className="font-mono-label tag-dash text-xs uppercase tracking-[0.18em] text-[var(--neon-cyan)]" /></HeroStep>
             <HeroHeadline text={hero?.headline ?? "Systems that ship."} className="font-display mt-6 text-[3.25rem] text-[var(--text-strong)] sm:text-7xl lg:text-[5.5rem] xl:text-[6.5rem]" />
             <HeroStep delay={0.48}><p className="mt-6 max-w-xl text-lg leading-8 text-[var(--text-muted)] md:mt-7 md:text-[1.15rem]">
               {hero?.subheadline ??
@@ -199,7 +201,7 @@ export default async function HomePage() {
                 All reviews <ArrowRight className="size-4" />
               </NeonButton>
             </div>
-            <TestimonialCards testimonials={testimonials} />
+            <TestimonialCards testimonials={testimonials} projects={allProjects} />
           </div>
         </section>
       ) : null}

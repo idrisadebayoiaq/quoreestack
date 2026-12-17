@@ -17,13 +17,13 @@ import {
   MetricGrid,
   TagList,
 } from "@/components/details/DetailLayout";
-import { ProjectGallery } from "@/components/projects/ProjectGallery";
+import { ScrollGallery } from "@/components/projects/ScrollGallery";
 import { originLabels, projectOrigin, sortByProof } from "@/lib/projects";
 import { isOptimizableImage } from "@/lib/utils";
-import { ExplodedView } from "@/components/projects/ExplodedView";
 import { NeonButton } from "@/components/ui/NeonButton";
 import { createClient } from "@/lib/supabase/server";
 import { createStaticClient } from "@/lib/supabase/static";
+import { matchTestimonialProject } from "@/lib/testimonial-project";
 
 export const revalidate = 60;
 
@@ -156,12 +156,17 @@ export default async function ProjectDetailPage({ params }: Props) {
       : null;
 
   const relatedTestimonial =
-    testimonialRows?.find((item) => {
-      if (!item.company) return false;
-      const company = item.company.toLowerCase();
-      const title = project.title.toLowerCase();
-      return title.includes(company) || company.includes(title.split(" ")[0] ?? "");
-    }) ?? null;
+    testimonialRows?.find(
+      (item) => matchTestimonialProject(item, [project]) !== null,
+    ) ?? null;
+
+  const galleryImages = Array.from(
+    new Set(
+      [project.thumbnail_url, ...(project.gallery_urls ?? [])].filter(
+        (url): url is string => Boolean(url),
+      ),
+    ),
+  );
 
   const results = Array.isArray(project.results)
     ? (project.results as Array<{ label?: string; value?: string }>)
@@ -178,8 +183,7 @@ export default async function ProjectDetailPage({ params }: Props) {
         eyebrow={project.client_type || "Project case study"}
         title={project.title}
         summary={project.short_description}
-        imageUrl={project.thumbnail_url}
-        imageAlt={`${project.title} project cover`}
+        showImage={false}
         facts={facts}
         actions={
           <>
@@ -198,18 +202,9 @@ export default async function ProjectDetailPage({ params }: Props) {
         }
       />
 
-      <DetailSection eyebrow="Exploded view" title="How the pieces fit together">
-        <ExplodedView
-          title={project.title}
-          imageUrl={project.thumbnail_url}
-          galleryUrls={project.gallery_urls}
-          summary={project.short_description}
-          features={(services ?? []).map((service) => service.name)}
-          techStack={project.tech_stack}
-          results={results}
-          facts={facts}
-        />
-      </DetailSection>
+      {galleryImages.length ? (
+        <ScrollGallery images={galleryImages} title={project.title} />
+      ) : null}
 
       <DetailSection eyebrow="The project" title="What was built">
         <div className="grid gap-10 lg:grid-cols-[1fr_18rem]">
@@ -235,24 +230,36 @@ export default async function ProjectDetailPage({ params }: Props) {
 
       {relatedTestimonial ? (
         <DetailSection eyebrow="Client voice" title="What they said">
-          <figure className="max-w-3xl border border-[var(--border-glow)] bg-[var(--bg-glass)] p-6 md:p-8">
-            <blockquote className="text-lg leading-8 text-[var(--text-body)]">
-              “{relatedTestimonial.quote}”
-            </blockquote>
-            <figcaption className="mt-5 text-sm text-[var(--text-muted)]">
-              {relatedTestimonial.author_name}
-              {relatedTestimonial.author_title
-                ? ` · ${relatedTestimonial.author_title}`
-                : ""}
-              {relatedTestimonial.company ? ` · ${relatedTestimonial.company}` : ""}
-            </figcaption>
+          <figure className="grid overflow-hidden border border-[var(--border-glow)] bg-[var(--bg-glass)] md:grid-cols-[minmax(0,0.9fr)_1.1fr]">
+            {project.thumbnail_url ? (
+              <div className="relative aspect-[16/10] border-b border-[var(--border-glow)] md:aspect-auto md:min-h-64 md:border-b-0 md:border-r">
+                <Image
+                  src={project.thumbnail_url}
+                  alt={`${project.title} project`}
+                  fill
+                  loading="lazy"
+                  unoptimized={!isOptimizableImage(project.thumbnail_url)}
+                  sizes="(min-width: 768px) 45vw, 100vw"
+                  className="object-cover object-top"
+                />
+                <span className="font-mono-label absolute bottom-3 left-3 bg-[var(--bg-primary)]/85 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[var(--text-strong)] backdrop-blur">
+                  {project.title}
+                </span>
+              </div>
+            ) : null}
+            <div className="p-6 md:p-8">
+              <blockquote className="text-lg leading-8 text-[var(--text-body)]">
+                “{relatedTestimonial.quote}”
+              </blockquote>
+              <figcaption className="mt-5 text-sm text-[var(--text-muted)]">
+                {relatedTestimonial.author_name}
+                {relatedTestimonial.author_title
+                  ? ` · ${relatedTestimonial.author_title}`
+                  : ""}
+                {relatedTestimonial.company ? ` · ${relatedTestimonial.company}` : ""}
+              </figcaption>
+            </div>
           </figure>
-        </DetailSection>
-      ) : null}
-
-      {project.gallery_urls?.length ? (
-        <DetailSection eyebrow="Gallery" title="Inside the product">
-          <ProjectGallery images={project.gallery_urls} title={project.title} />
         </DetailSection>
       ) : null}
 

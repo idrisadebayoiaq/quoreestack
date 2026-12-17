@@ -3,6 +3,11 @@ import Link from "next/link";
 import { GlowCard } from "@/components/ui/GlowCard";
 import { cn, isOptimizableImage } from "@/lib/utils";
 import { Reveal } from "@/components/animations/Reveal";
+import {
+  AnimatedText,
+  TypingLabel,
+  textVariantForSeed,
+} from "@/components/animations/TextAnimations";
 
 type HeroFact = {
   label: string;
@@ -18,6 +23,7 @@ export function DetailHero({
   accent = "cyan",
   facts = [],
   actions,
+  showImage = true,
 }: {
   eyebrow: string;
   title: string;
@@ -27,6 +33,8 @@ export function DetailHero({
   accent?: "cyan" | "magenta";
   facts?: HeroFact[];
   actions?: React.ReactNode;
+  /** Set false when a large scroll gallery follows the hero instead. */
+  showImage?: boolean;
 }) {
   const accentColor =
     accent === "magenta" ? "var(--neon-magenta)" : "var(--neon-cyan)";
@@ -40,16 +48,21 @@ export function DetailHero({
           background: `radial-gradient(circle at 75% 35%, color-mix(in srgb, ${accentColor} 20%, transparent), transparent 42%)`,
         }}
       />
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-20 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
+      <div
+        className={cn(
+          "relative mx-auto grid max-w-6xl gap-10 px-4 py-20 md:px-6 lg:items-center lg:py-28",
+          showImage ? "lg:grid-cols-[1.05fr_0.95fr]" : "lg:py-20",
+        )}
+      >
         <Reveal variant="text"><div>
-          <p
-            className="font-mono-label mb-4 text-xs uppercase tracking-[0.35em]"
-            style={{ color: accentColor }}
-          >
-            {eyebrow}
-          </p>
+          <div style={{ color: accentColor }}>
+            <TypingLabel
+              text={eyebrow}
+              className="font-mono-label mb-4 text-xs uppercase tracking-[0.35em]"
+            />
+          </div>
           <h1 className="font-display text-4xl font-bold tracking-tight text-[var(--text-strong)] md:text-6xl">
-            {title}
+            <AnimatedText text={title} variant={textVariantForSeed(title)} />
           </h1>
           {summary ? (
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[var(--text-muted)]">
@@ -70,6 +83,7 @@ export function DetailHero({
             </dl>
           ) : null}
         </div></Reveal>
+        {showImage ? (
         <Reveal variant="project"><div className="group hud-corners relative aspect-[16/10] overflow-hidden rounded-sm border border-[var(--border-glow)] bg-[var(--bg-glass)]">
           {imageUrl ? (
             <Image
@@ -98,6 +112,7 @@ export function DetailHero({
             </div>
           )}
         </div></Reveal>
+        ) : null}
       </div>
     </section>
   );
@@ -117,12 +132,13 @@ export function DetailSection({
   return (
     <section className={cn("mx-auto max-w-6xl px-4 py-16 md:px-6", className)}>
       {eyebrow ? (
-        <p className="font-mono-label mb-3 text-xs uppercase tracking-[0.35em] text-[var(--neon-cyan)]">
-          {eyebrow}
-        </p>
+        <TypingLabel
+          text={eyebrow}
+          className="font-mono-label mb-3 text-xs uppercase tracking-[0.35em] text-[var(--neon-cyan)]"
+        />
       ) : null}
       <h2 className="font-display mb-8 text-2xl font-bold text-[var(--text-strong)] md:text-4xl">
-        {title}
+        <AnimatedText text={title} variant={textVariantForSeed(title)} />
       </h2>
       {children}
     </section>

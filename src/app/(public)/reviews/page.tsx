@@ -5,7 +5,7 @@ import { SectionHeading } from "@/components/animations/SectionHeading";
 import { ReviewsMarquee } from "@/components/trust/ReviewsMarquee";
 import { ReviewForm } from "@/components/trust/ReviewForm";
 import { NeonButton } from "@/components/ui/NeonButton";
-import { getFeaturedTestimonials } from "@/lib/data/content";
+import { getFeaturedTestimonials, getPublishedProjects } from "@/lib/data/content";
 import { createStaticClient } from "@/lib/supabase/static";
 import { siteConfig } from "@/lib/utils";
 
@@ -19,13 +19,14 @@ export const revalidate = 60;
 
 export default async function ReviewsPage() {
   const supabase = createStaticClient();
-  const [{ data: published }, featured] = await Promise.all([
+  const [{ data: published }, featured, projects] = await Promise.all([
     supabase
       .from("testimonials")
       .select("*")
       .eq("status", "published")
       .order("sort_order", { ascending: true }),
     getFeaturedTestimonials(6),
+    getPublishedProjects(),
   ]);
 
   const reviews = published?.length ? published : featured;
@@ -56,7 +57,7 @@ export default async function ReviewsPage() {
         </div>
         {reviews.length ? (
           <div className="mx-auto max-w-6xl px-4 md:px-6">
-            <ReviewsMarquee testimonials={reviews} />
+            <ReviewsMarquee testimonials={reviews} projects={projects} />
           </div>
         ) : (
           <p className="mx-auto max-w-6xl px-4 text-[var(--text-muted)] md:px-6">

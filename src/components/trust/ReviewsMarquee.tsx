@@ -5,6 +5,10 @@ import { ChevronDown, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import type { Testimonial } from "@/lib/data/content";
 import { usePrefersReducedMotion } from "@/hooks/use-motion";
+import {
+  reviewImageUrl,
+  type TestimonialProjectRef,
+} from "@/lib/testimonial-project";
 
 function avatarFor(item: Testimonial) {
   if (item.avatar_url) return item.avatar_url;
@@ -15,11 +19,14 @@ function ReviewPreview({
   item,
   active,
   onSelect,
+  projects,
 }: {
   item: Testimonial;
   active: boolean;
   onSelect: () => void;
+  projects: TestimonialProjectRef[];
 }) {
+  const reviewImage = reviewImageUrl(item, projects);
   const rating = item.rating ?? 5;
   const preview =
     item.quote.length > 96 ? `${item.quote.slice(0, 96).trim()}…` : item.quote;
@@ -30,13 +37,30 @@ function ReviewPreview({
       onClick={onSelect}
       aria-expanded={active}
       className={cn(
-        "flex h-full w-[280px] shrink-0 flex-col border bg-[var(--bg-glass)] p-5 text-left transition md:w-[320px]",
+        "flex h-full w-[280px] shrink-0 flex-col overflow-hidden border bg-[var(--bg-glass)] text-left transition md:w-[320px]",
         active
           ? "border-[var(--neon-cyan)]/50 shadow-[var(--glow-sm)]"
           : "border-[var(--border-glow)]/70 hover:border-[var(--neon-cyan)]/30",
       )}
     >
-      <div className="mb-3 flex items-center gap-1 text-[var(--neon-magenta)]">
+      {reviewImage ? (
+        <span className="relative block aspect-[16/9] shrink-0 overflow-hidden border-b border-[var(--line)]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={reviewImage.url}
+            alt=""
+            loading="lazy"
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+          {reviewImage.project ? (
+            <span className="font-mono-label absolute bottom-2 left-2 bg-[var(--bg-primary)]/85 px-2 py-0.5 text-[10px] uppercase tracking-wider text-[var(--text-strong)] backdrop-blur">
+              {reviewImage.project.title}
+            </span>
+          ) : null}
+        </span>
+      ) : null}
+      <span className="flex flex-1 flex-col p-5">
+      <span className="mb-3 flex items-center gap-1 text-[var(--neon-magenta)]">
         {Array.from({ length: 5 }).map((_, index) => (
           <Star
             key={index}
@@ -46,51 +70,68 @@ function ReviewPreview({
             )}
           />
         ))}
-      </div>
+      </span>
       <p className="flex-1 text-sm leading-6 text-[var(--text-body)]">“{preview}”</p>
-      <div className="mt-4 flex items-center gap-3 border-t border-[var(--line)] pt-4">
+      <span className="mt-4 flex items-center gap-3 border-t border-[var(--line)] pt-4">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={avatarFor(item)}
           alt=""
           className="size-10 rounded-full border border-[var(--border-glow)] object-cover bg-[var(--bg-secondary)]"
         />
-        <div className="min-w-0 flex-1">
+        <span className="min-w-0 flex-1">
           <p className="truncate text-sm font-medium text-[var(--text-strong)]">
             {item.author_name}
           </p>
           <p className="truncate text-xs text-[var(--text-muted)]">
             {[item.author_title, item.company].filter(Boolean).join(" · ")}
           </p>
-        </div>
+        </span>
         <ChevronDown
           className={cn(
             "size-4 shrink-0 text-[var(--neon-cyan)] transition",
             active && "rotate-180",
           )}
         />
-      </div>
+      </span>
       <p className="font-mono-label mt-3 text-[10px] uppercase tracking-wider text-[var(--neon-cyan)]">
         {active ? "Hide details" : "Tap for full review"}
       </p>
+      </span>
     </button>
   );
 }
 
-function ReviewDetails({ item }: { item: Testimonial }) {
+function ReviewDetails({
+  item,
+  projects,
+}: {
+  item: Testimonial;
+  projects: TestimonialProjectRef[];
+}) {
+  const reviewImage = reviewImageUrl(item, projects);
   const rating = item.rating ?? 5;
 
   return (
     <div className="mt-6 overflow-hidden border border-[var(--neon-cyan)]/35 bg-[var(--bg-secondary)]/80 shadow-[var(--glow-sm)]">
       <div className="grid md:grid-cols-[minmax(0,0.9fr)_1.1fr]">
-        {item.image_url ? (
+        {reviewImage ? (
           <div className="relative min-h-[200px] border-b border-[var(--line)] md:border-b-0 md:border-r">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={item.image_url}
-              alt=""
-              className="h-full max-h-[320px] w-full object-cover md:absolute md:inset-0 md:max-h-none"
+              src={reviewImage.url}
+              alt={
+                reviewImage.project
+                  ? `${reviewImage.project.title} project`
+                  : ""
+              }
+              className="h-full max-h-[320px] w-full object-cover object-top md:absolute md:inset-0 md:max-h-none"
             />
+            {reviewImage.project ? (
+              <span className="font-mono-label absolute bottom-3 left-3 bg-[var(--bg-primary)]/85 px-2.5 py-1 text-[10px] uppercase tracking-wider text-[var(--text-strong)] backdrop-blur">
+                {reviewImage.project.title}
+              </span>
+            ) : null}
           </div>
         ) : null}
         <div className="p-6 md:p-8">
@@ -136,7 +177,14 @@ function ReviewDetails({ item }: { item: Testimonial }) {
   );
 }
 
-export function ReviewsMarquee({ testimonials }: { testimonials: Testimonial[] }) {
+export function ReviewsMarquee({
+  testimonials,
+  projects = [],
+}: {
+  testimonials: Testimonial[];
+  /** Published projects, used to show the related project image on each review. */
+  projects?: TestimonialProjectRef[];
+}) {
   const reduced = usePrefersReducedMotion();
   const [activeId, setActiveId] = useState<string | null>(null);
   const active = testimonials.find((item) => item.id === activeId) ?? null;
@@ -182,12 +230,13 @@ export function ReviewsMarquee({ testimonials }: { testimonials: Testimonial[] }
               item={item}
               active={activeId === item.id}
               onSelect={() => toggle(item.id)}
+              projects={projects}
             />
           ))}
         </div>
       </div>
 
-      {active ? <ReviewDetails item={active} /> : null}
+      {active ? <ReviewDetails item={active} projects={projects} /> : null}
     </div>
   );
 }
