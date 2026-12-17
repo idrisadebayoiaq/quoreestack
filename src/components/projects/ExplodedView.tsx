@@ -26,7 +26,6 @@ type Layer = {
   body?: string;
   items: string[];
   imageUrl?: string | null;
-  offset: { x: number; y: number; z: number };
   accent: string;
 };
 
@@ -82,7 +81,6 @@ export function ExplodedView({
       label: "04 · Outcome",
       heading: outcomeItems.length ? "Documented outcome" : "Project facts",
       items: outcomeItems.length ? outcomeItems : factItems,
-      offset: { x: 34, y: 30, z: -90 },
       accent: "var(--neon-green)",
     },
     {
@@ -90,7 +88,6 @@ export function ExplodedView({
       label: "03 · Technology",
       heading: "Built with",
       items: techItems,
-      offset: { x: 18, y: 16, z: -45 },
       accent: "var(--neon-magenta)",
     },
     {
@@ -100,7 +97,6 @@ export function ExplodedView({
       body: featureItems.length ? undefined : summary ?? undefined,
       items: featureItems,
       imageUrl: galleryImage,
-      offset: { x: 2, y: 2, z: 0 },
       accent: "var(--neon-cyan)",
     },
     {
@@ -110,7 +106,6 @@ export function ExplodedView({
       body: summary ?? undefined,
       items: [],
       imageUrl,
-      offset: { x: -18, y: -18, z: 55 },
       accent: "var(--neon-cyan)",
     },
   ];
@@ -137,7 +132,7 @@ export function ExplodedView({
           if (!reducedMotion) setHoverOpen(true);
         }}
         onMouseLeave={() => setHoverOpen(false)}
-        className="hud-corners relative min-h-[26rem] overflow-hidden rounded-sm border border-[var(--border-glow)] bg-[var(--bg-glass)] px-4 py-8 sm:min-h-[30rem] sm:px-8"
+        className="hud-corners relative overflow-hidden rounded-sm border border-[var(--border-glow)] bg-[var(--bg-glass)] px-3 py-6 sm:px-6"
         style={{ perspective: 1200 }}
       >
         <div
@@ -150,35 +145,51 @@ export function ExplodedView({
         />
 
         {/* The legend beside the stage carries the same content for assistive tech. */}
-        <div
+        <motion.div
           aria-hidden
-          className="relative mx-auto aspect-[4/3] w-full max-w-xl"
+          className="relative mx-auto w-full max-w-xl"
+          initial={false}
+          animate={{
+            height: expanded ? (layers.length - 1) * 118 + 140 : 156,
+          }}
+          transition={{
+            duration: reducedMotion ? 0 : 0.75,
+            ease: motionTokens.ease,
+          }}
           style={{ transformStyle: "preserve-3d" }}
         >
-          {layers.map((layer, index) => (
+          <motion.div
+            aria-hidden
+            className="absolute left-1/2 top-6 bottom-6 w-px -translate-x-1/2 border-l border-dashed border-[var(--border-glow)]"
+            initial={false}
+            animate={{ opacity: expanded ? 0.7 : 0 }}
+            transition={{ duration: reducedMotion ? 0 : 0.5 }}
+          />
+          {layers.map((layer, index) => {
+            // Position from the top of the stack: interface first, outcome last.
+            const pos = layers.length - 1 - index;
+            const exploded = {
+              x: pos % 2 === 0 ? -16 : 16,
+              y: pos * 118,
+              z: pos * -30,
+            };
+            return (
             <motion.div
               key={layer.id}
               initial={false}
               animate={
                 reducedMotion
-                  ? { x: layer.offset.x, y: layer.offset.y, rotateX: 0, rotateY: 0, scale: 1 }
+                  ? { ...exploded, z: 0, rotateX: 0, rotateY: 0, scale: 1 }
                   : expanded
-                    ? {
-                        x: layer.offset.x,
-                        y: layer.offset.y,
-                        z: layer.offset.z,
-                        rotateX: 8,
-                        rotateY: -10,
-                        scale: 1,
-                      }
-                    : { x: 0, y: index * 3, z: 0, rotateX: 0, rotateY: 0, scale: 0.98 }
+                    ? { ...exploded, rotateX: 6, rotateY: -8, scale: 1 }
+                    : { x: 0, y: pos * 5, z: 0, rotateX: 0, rotateY: 0, scale: 0.99 }
               }
               transition={{
                 duration: reducedMotion ? 0 : 0.75,
                 delay: reducedMotion ? 0 : index * motionTokens.stagger,
                 ease: motionTokens.ease,
               }}
-              className="absolute inset-x-4 top-8 overflow-hidden rounded-md border bg-[var(--bg-secondary)] shadow-2xl sm:inset-x-10"
+              className="absolute inset-x-6 top-2 overflow-hidden rounded-md border bg-[var(--bg-secondary)] shadow-2xl sm:inset-x-12"
               style={{
                 borderColor: `color-mix(in srgb, ${layer.accent} 55%, transparent)`,
                 transformStyle: "preserve-3d",
@@ -201,7 +212,7 @@ export function ExplodedView({
               </div>
 
               {layer.imageUrl ? (
-                <div className="relative aspect-[16/8] bg-[var(--bg-primary)]">
+                <div className="relative h-16 bg-[var(--bg-primary)] sm:h-[4.5rem]">
                   <Image
                     src={layer.imageUrl}
                     alt=""
@@ -212,9 +223,9 @@ export function ExplodedView({
                   />
                 </div>
               ) : (
-                <div className="min-h-28 px-4 py-4">
+                <div className="flex h-16 items-center overflow-hidden px-4 py-2 sm:h-[4.5rem]">
                   {layer.body ? (
-                    <p className="line-clamp-3 text-sm leading-6 text-[var(--text-body)]">
+                    <p className="line-clamp-2 text-sm leading-6 text-[var(--text-body)]">
                       {layer.body}
                     </p>
                   ) : null}
@@ -233,8 +244,9 @@ export function ExplodedView({
                 </div>
               )}
             </motion.div>
-          ))}
-        </div>
+            );
+          })}
+        </motion.div>
 
         {!reducedMotion ? (
           <button
@@ -249,7 +261,7 @@ export function ExplodedView({
               setHoverOpen(false);
               setPinnedOpen(!expanded);
             }}
-            className="font-mono-label relative z-10 mx-auto mt-2 flex min-h-11 items-center gap-2 rounded-sm border border-[var(--border-glow)] bg-[var(--bg-primary)] px-4 py-2 text-xs uppercase tracking-wider text-[var(--text-strong)] transition hover:border-[var(--neon-cyan)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--neon-cyan)]"
+            className="font-mono-label relative z-10 mx-auto mt-4 flex min-h-11 items-center gap-2 rounded-sm border border-[var(--border-glow)] bg-[var(--bg-primary)] px-4 py-2 text-xs uppercase tracking-wider text-[var(--text-strong)] transition hover:border-[var(--neon-cyan)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--neon-cyan)]"
           >
             {expanded ? (
               <Minimize2 aria-hidden className="size-4" />
