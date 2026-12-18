@@ -48,16 +48,21 @@ export function AnimInit() {
         el.innerHTML = words.map((w, i) =>
           `<span class="w" aria-hidden="true" style="--i:${i}">${w}</span>`).join(" ");
       }
-      if (el.getBoundingClientRect().top > innerHeight * .85) el.classList.add("armed");
+      if (!el.closest(".hero,.page-hero") && el.getBoundingClientRect().top > innerHeight * .55) el.classList.add("armed");
     });
     // Replayable, and only once the heading is WELL into the viewport
     // (35% visible, bottom 15% excluded) so the animation is seen,
     // not already settled by the time it scrolls on screen.
     const io = new IntersectionObserver(es => es.forEach(e => {
       const el = e.target as HTMLElement;
-      if (!e.isIntersecting) {
-        el.classList.remove("in");
-        if (!reduced && el.matches("[data-anim]")) el.classList.add("armed");
+      // ROOT-CAUSE FIX: isIntersecting is true at 1% visible, so the old
+      // code fired headings at the bottom edge and they finished before
+      // being properly on screen. Gate on the actual ratio instead.
+      if (e.intersectionRatio < 0.4) {
+        if (e.intersectionRatio === 0) {
+          el.classList.remove("in");
+          if (!reduced && el.matches("[data-anim]") && !el.closest(".hero,.page-hero")) el.classList.add("armed");
+        }
         return;
       }
       el.classList.remove("armed", "in"); void el.offsetWidth; el.classList.add("in");
@@ -70,7 +75,7 @@ export function AnimInit() {
         const tick = () => { if (t.dataset.token !== token) return; i++; t.innerHTML = full.slice(0, i) + '<span class="caret"></span>'; if (i < full.length) setTimeout(tick, 34); };
         tick();
       }
-    }), { threshold: 0.35, rootMargin: "0px 0px -15% 0px" });
+    }), { threshold: [0, 0.4, 0.75], rootMargin: "0px 0px -20% 0px" });
     document.querySelectorAll(".reveal,[data-anim],.eyebrow").forEach(el => io.observe(el));
     // Above-fold hero name animates visibly on load (not via scroll trigger).
     const heroTimer = setTimeout(() => {

@@ -699,3 +699,19 @@ body.anim-ready .hero-right{animation:qs-side-float 8s -3s ease-in-out infinite}
   [data-anim].armed:not(.in){opacity:1;transform:none}
   [data-anim] .w{animation:none!important}
 }
+
+/* ============================================================
+   Polish: smaller travelling card in side lanes + heading timing
+   ============================================================ */
+.story-product{width:min(260px,30vw);right:3vw;z-index:5;pointer-events:none}
+.story-ring{width:112%}
+@media(max-width:860px){.story-product{width:min(175px,44vw);right:3vw}}
+/* copy/CTAs always paint above the travelling card */
+.svc-copy,.proj-copy,.section-head,.what .wrap,.campus .wrap,.hero-cta{position:relative;z-index:45}
+.svc{min-height:80svh;padding:70px 0}
+@media(max-width:860px){.svc{min-height:0;padding:64px 0}}
+/* Headings: 1.25s, clearly visible, replay on re-entry (JS ratio-gated) */
+[data-anim="slide"].in .w{animation:qs-word-slide 1.25s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--i)*110ms)}
+@keyframes qs-word-slide{0%{opacity:0;transform:translateX(-96px) rotateY(42deg)}55%{opacity:1;transform:translateX(10px) rotateY(-5deg)}100%{opacity:1;transform:none}}
+[data-anim="lightning"].in{animation:qs-lightning-strong 1.25s ease both}
+[data-anim="lightning"].in .w{animation:qs-word-flash 1.25s ease both;animation-delay:calc(var(--i)*90ms)}
