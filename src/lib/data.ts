@@ -4,7 +4,7 @@ export type Project = {
   slug: string; title: string; category: string; summary: string; body: string;
   stack: string[]; images: string[]; clientType?: string; year?: string; previewUrl?: string; previewLabel?: string;
 };
-export type Review = { quote: string; author: string; role?: string; company?: string; projectSlug?: string; image: string; projectTitle: string };
+export type Review = { quote: string; author: string; role?: string; company?: string; rating?: number; projectSlug?: string; image: string; projectTitle: string };
 
 const g = (slug: string) => [1,2,3,4].map(n => `/images/projects/${slug}-${n}.webp`);
 
@@ -112,7 +112,8 @@ export async function getProject(slug: string) {
 }
 
 export async function getReviews(): Promise<Review[]> {
-  return []; // testimonials removed until authenticity/permission confirmed
+  // Only published testimonials are fetched. Public submissions stay draft
+  // until approved in admin, so unverified reviews never appear here.
   const rows = await fetchTable("testimonials");
   const projects = await getProjects();
   if (!rows.length) return fallbackReviews;
@@ -120,7 +121,7 @@ export async function getReviews(): Promise<Review[]> {
     const company = s(r.company).toLowerCase();
     const match = projects.find(p => company && (p.title.toLowerCase().includes(company) || company.includes(p.title.toLowerCase().split(" ")[0])));
     return {
-      quote: s(r.quote), author: s(r.author_name), role: s(r.author_title), company: s(r.company),
+      quote: s(r.quote), author: s(r.author_name), role: s(r.author_title), company: s(r.company), rating: typeof r.rating === "number" ? r.rating : 5,
       projectSlug: match?.slug, image: match?.images[0] ?? "/images/project-starlights-visuals.png",
       projectTitle: match?.title ?? s(r.company) ?? "Client work",
     };

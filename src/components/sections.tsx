@@ -1,9 +1,12 @@
 import Link from "next/link";
 import { services, faqs, processSteps, howItWorksTogether } from "@/lib/data";
 import { Eyebrow, FaqList } from "@/components/ui";
-export function ServicesGrid(){return <div className="grid">{services.map(s=><article className="card" key={s.slug}>
+import { Carousel } from "@/components/interactive";
+function ServiceCard({s}:{s:(typeof services)[number]}){return <article className="card service-card">
 {/* eslint-disable-next-line @next/next/no-img-element */}<img src={s.img} alt={s.alt} loading="lazy"/>
-<h3>{s.title}</h3><p>{s.text}</p><Link href={`/services/${s.slug}`}>Read more about this service</Link></article>)}</div>}
+<h3>{s.title}</h3><p>{s.text}</p><Link href={`/services/${s.slug}`}>Read more about this service</Link></article>}
+export function ServicesGrid(){return <div className="grid">{services.map(s=><ServiceCard s={s} key={s.slug}/>)}</div>}
+export function ServicesCarousel(){return <Carousel label="Services">{services.map(s=><ServiceCard s={s} key={s.slug}/>)}</Carousel>}
 export function ProcessGrid(){return <div className="steps">{processSteps.map(([t,d])=><article className="step" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>}
 export function TogetherGrid(){return <div className="grid">{howItWorksTogether.map(([t,d])=><article className="card" key={t}><h3>{t}</h3><p>{d}</p></article>)}</div>}
 export async function Section({name}:{name:string}){
