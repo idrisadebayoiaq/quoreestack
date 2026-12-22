@@ -119,6 +119,7 @@ export async function getPublishedCategories() {
 }
 
 export async function getSiteSetting<T = Record<string, unknown>>(key: string) {
+  if (!process.env.NEXT_PUBLIC_SUPABASE_URL) return undefined;
   const supabase = createStaticClient();
   const { data } = await supabase
     .from("site_settings")

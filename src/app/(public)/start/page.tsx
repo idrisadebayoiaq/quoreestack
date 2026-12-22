@@ -1,5 +1,3 @@
-import { PageHero, BriefForm } from "@/components/ui";
-export const metadata={title:"Start a project"};
-export default async function Page({searchParams}:{searchParams:Promise<{budget?:string;project?:string}>}){
- const sp=await searchParams; return <><PageHero eyebrow="Start a project" title="Tell me what you sell" sub="Service, budget, timeline. Mockup first, price after."/>
- <section className="section"><div className="wrap"><BriefForm initialBudget={sp.budget}/></div></section></>;}
+import {PageHero,BriefForm} from "@/components/ui";export const metadata={title:"Make an enquiry"};
+export default function Page(){return <><PageHero eyebrow="Make an enquiry" title="Tell me about your project" sub="Share your project details. I will reply with what I can build, what is included, and the next step."/>
+<section className="section"><div className="wrap"><BriefForm/></div></section></>}

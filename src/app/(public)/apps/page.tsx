@@ -1,3 +1,1 @@
-import { PageHero } from "@/components/ui"; import { Section } from "@/components/sections";
-export const metadata={title:"CampusOS"};
-export default function Page(){ return <><PageHero eyebrow="CampusOS" title="CampusOS" sub="Nigerian campus platform, in development."/><Section name="apps"/></>; }
+import {PageHero} from "@/components/ui";import {Section} from "@/components/sections";export const metadata={title:"Apps"};export default function Page(){return <><PageHero eyebrow="Apps" title="Mobile apps and own products" sub="Epic Transport is paid client work. CampusOS is my own product, in development."/><Section name="apps"/></>}

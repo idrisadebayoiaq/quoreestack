@@ -14,12 +14,12 @@ export default function Icon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#0d0f12",
+          background: "#0757d6",
           borderRadius: 12,
         }}
       >
         <svg width="52" height="52" viewBox="0 0 100 100">
-          <path d={GEAR_PATH} fill="#ff6a13" fillRule="evenodd" />
+          <path d={GEAR_PATH} fill="#ffffff" fillRule="evenodd" />
         </svg>
       </div>
     ),

@@ -9,8 +9,8 @@ export default function manifest(): MetadataRoute.Manifest {
       "Full Stack Developer portfolio, web projects, and Android app downloads.",
     start_url: "/",
     display: "standalone",
-    theme_color: "#ff6a13",
-    background_color: "#0d0f12",
+    theme_color: "#0757d6",
+    background_color: "#ffffff",
     icons: [{ src: "/icon", sizes: "64x64", type: "image/png" }],
   };
 }
