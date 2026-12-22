@@ -6,16 +6,15 @@ export const revalidate = 300;
 export default async function Home(){
  const projects = await getProjects();
  return <>
- <section className="hero"><div className="wrap hero-grid"><div>
+ <section className="hero hero-home"><div className="wrap"><div className="hero-content">
   <Eyebrow text="Quoreeb Adebayo, QuoreeStack"/>
-  <h1>Websites and systems that turn visitors into enquiries, bookings and orders.</h1>
+  <h1>WEBSITES THAT GET ENQUIRIES</h1>
   <p className="lead">I build booking websites, landing pages, Shopify and email flows, dashboards, APIs, automation and mobile apps for agencies, founders and local businesses.</p>
   <div className="cta-row"><Link className="btn" href="/start">Make an enquiry</Link><Link className="btn secondary" href="/projects">See projects</Link></div>
   <p className="micro">Remote, Africa/Lagos timezone. Share your project details and I will reply with scope and next step.</p></div>
-  <div>{/* eslint-disable-next-line @next/next/no-img-element */}<img className="portrait" src="/images/quoreeb-adebayo.png" alt="Quoreeb Adebayo"/></div>
  </div></section>
- <section className="section"><div className="wrap"><div className="section-head"><Eyebrow text="Services"/><h2>WHAT I BUILD</h2><p>Start with one service, or combine them into one clear system.</p></div><ServicesGrid/></div></section>
- <section className="section"><div className="wrap"><div className="section-head"><Eyebrow text="Common problems"/><h2>PROBLEMS I FIX</h2><p>Most weak websites do not need more decoration. They need a clearer offer, a shorter enquiry step, and follow-up that does not depend on memory.</p></div>
+ <section className="section section-build"><div className="wrap"><div className="section-head"><Eyebrow text="Services"/><h2>WHAT I BUILD</h2><p>Start with one service, or combine them into one clear system.</p></div><ServicesGrid/></div></section>
+ <section className="section section-problems"><div className="wrap"><div className="section-head"><Eyebrow text="Common problems"/><h2>PROBLEMS I FIX</h2><p>Most weak websites do not need more decoration. They need a clearer offer, a shorter enquiry step, and follow-up that does not depend on memory.</p></div>
  <div className="grid">
  <article className="card"><h3>Visitors do not enquire</h3><p>The offer is unclear, services are hard to scan, or the next step is buried. I rebuild the message and route so visitors know what to do.</p></article>
  <article className="card"><h3>Bookings are manual</h3><p>Phone-only booking and scattered messages lose customers outside opening hours. A booking form collects complete details first time.</p></article>
@@ -24,18 +23,18 @@ export default async function Home(){
  <article className="card"><h3>The site looks unfinished</h3><p>Placeholder text, broken forms and confusing pages reduce trust. Focused fixes can make the business look ready to hire.</p></article>
  <article className="card"><h3>You need overflow help</h3><p>Agencies and founders can bring me in for landing pages, dashboards, API work and website builds with clear written updates.</p></article>
  </div></div></section>
- <section className="section soft"><div className="wrap grid2 align-start"><div><Eyebrow text="Audiences"/><h2>WHO I HELP</h2><p className="lead">Local services, agencies, founders, creators and online brands. Start with one clear fix, then connect the rest when it makes sense.</p><div className="cta-row"><Link className="btn" href="/services">Explore services</Link><Link className="btn secondary" href="/about">About Quoreeb</Link></div></div>
+ <section className="section section-help"><div className="wrap grid2 align-start"><div><Eyebrow text="Audiences"/><h2>WHO I HELP</h2><p className="lead">Local services, agencies, founders, creators and online brands. Start with one clear fix, then connect the rest when it makes sense.</p><div className="cta-row"><Link className="btn" href="/services">Explore services</Link><Link className="btn secondary" href="/about">About Quoreeb</Link></div></div>
  <div className="grid2 mini-grid"><article className="card"><h3>Local businesses</h3><p>Booking and quote forms that work from a phone.</p></article><article className="card"><h3>Agencies</h3><p>Overflow development for client websites and landing pages.</p></article><article className="card"><h3>Founders</h3><p>Landing pages, dashboards and APIs for a clear offer.</p></article><article className="card"><h3>Online brands</h3><p>Shopify and email flows that bring buyers back.</p></article></div></div></section>
- <section className="section"><div className="wrap"><div className="section-head"><Eyebrow text="One system"/><h2>HOW IT CONNECTS</h2><p>Each part has one job, and together they reduce manual work.</p></div><TogetherGrid/></div></section>
- <section className="section"><div className="wrap"><div className="section-head"><Eyebrow text="Projects"/><h2>SELECTED WORK</h2><p>Epic Transport is paid client work. AK Plumbing Co. and Starlights Visuals are real client projects. Other pieces are labelled personal, self-initiated, concept or in development.</p></div>
+ <section className="section section-connects"><div className="wrap"><div className="section-head"><Eyebrow text="One system"/><h2>HOW IT CONNECTS</h2><p>Each part has one job, and together they reduce manual work.</p></div><TogetherGrid/></div></section>
+ <section className="section section-work"><div className="wrap"><div className="section-head"><Eyebrow text="Projects"/><h2>SELECTED WORK</h2><p>Epic Transport is paid client work. AK Plumbing Co. and Starlights Visuals are real client projects. Other pieces are labelled personal, self-initiated, concept or in development.</p></div>
  <div className="grid">{projects.map(p=><article className="card project-card" key={p.slug}>
   {/* eslint-disable-next-line @next/next/no-img-element */}<img src={p.images[0]} alt={p.title} loading="lazy"/>
   <span className="tag">{p.clientType||p.category}</span><h3>{p.title}</h3><p>{p.summary}</p>
   <span className="card-links"><Link href={p.previewUrl||`/projects/${p.slug}#preview`}>{p.previewLabel||"View preview"}</Link><Link href={`/projects/${p.slug}`}>View project details</Link></span></article>)}</div></div></section>
- <section className="section soft"><div className="wrap"><div className="section-head"><Eyebrow text="Process"/><h2>MY PROCESS</h2></div><ProcessGrid/></div></section>
- <section className="section"><div className="wrap grid2 align-start"><div><img className="about-photo" src="/images/quoreeb-adebayo.png" alt="Quoreeb Adebayo"/></div><div><Eyebrow text="About"/><h2>ABOUT QUOREEB</h2><p className="lead">I build practical websites and systems under QuoreeStack, with honest proof labels and clear scope before work starts.</p><p>Remote, Africa/Lagos timezone. Next.js, React, TypeScript, Supabase, PostgreSQL, Auth and React Native.</p><div className="cta-row"><Link className="btn secondary" href="/about">Read more about me</Link></div></div></div></section>
- <section className="section soft"><div className="wrap"><div className="section-head"><Eyebrow text="FAQ"/><h2>COMMON QUESTIONS</h2></div><FaqList items={faqs}/></div></section>
- <section className="section"><div className="wrap"><Eyebrow text="Next step"/><h2>START A PROJECT</h2>
+ <section className="section section-process"><div className="wrap"><div className="section-head"><Eyebrow text="Process"/><h2>MY PROCESS</h2></div><ProcessGrid/></div></section>
+ <section className="section section-about"><div className="wrap grid2 align-start"><div><img className="about-photo" src="/images/quoreeb-adebayo.png" alt="Quoreeb Adebayo"/></div><div><Eyebrow text="About"/><h2>ABOUT QUOREEB</h2><p className="lead">I build practical websites and systems under QuoreeStack, with honest proof labels and clear scope before work starts.</p><p>Remote, Africa/Lagos timezone. Next.js, React, TypeScript, Supabase, PostgreSQL, Auth and React Native.</p><div className="cta-row"><Link className="btn secondary" href="/about">Read more about me</Link></div></div></div></section>
+ <section className="section section-faq"><div className="wrap"><div className="section-head"><Eyebrow text="FAQ"/><h2>COMMON QUESTIONS</h2></div><FaqList items={faqs}/></div></section>
+ <section className="section section-start"><div className="wrap"><Eyebrow text="Next step"/><h2>START A PROJECT</h2>
  <p className="lead">Share what you sell, who it is for, and what you want the website or system to do.</p>
  <div className="cta-row"><Link className="btn" href="/start">Send project details</Link></div></div></section>
  </>;
