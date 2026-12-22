@@ -6,7 +6,7 @@ export default function Page(){return <>
 <section className="section"><div className="wrap contact-grid">
 <div>
 <Eyebrow text="Before you send"/>
-<h2>What helps me reply well</h2>
+<h2>HELPFUL DETAILS</h2>
 <p className="lead">The clearer the first message, the more useful my reply can be.</p>
 <div className="contact-list">
 <p><strong>Your business</strong><br/>What you sell, who it is for, and where customers find you now.</p>
